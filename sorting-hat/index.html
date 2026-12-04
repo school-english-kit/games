@@ -97,94 +97,102 @@ body{background-size:cover;background-position:center center;background-color:#1
 }
 @media(max-width:799px) and (orientation:portrait){.question-screen .answers{grid-template-rows:repeat(4,var(--fixed-answer-height,64px))}}
 @media(max-height:500px) and (orientation:landscape){.question-screen .answers{grid-template-rows:repeat(2,var(--fixed-answer-height,52px))}.question-screen .question-body h2{font-size:var(--quiz-question-font,clamp(18px,3.2vw,27px))!important}.question-screen .answer{font-size:var(--quiz-answer-font,14px);padding-block:var(--quiz-answer-padding,5px)}.question-screen .question-body{gap:var(--fixed-quiz-gap,5px);padding-top:var(--quiz-body-padding,2px)}}
+
+/* Mobile start-screen hint occupies the original tagline slot, not the bottom overlay. */
+.home-heading .mobile-hat-prompt{display:none}
+@media(max-width:899px) and (orientation:portrait){
+.home-heading .desktop-house-tagline,.home-screen .hat-hint{display:none!important}
+.home-heading .mobile-hat-prompt{display:inline;color:var(--gold)}
+.home-heading>.muted{max-width:100%;text-align:center;font-size:clamp(11px,3.4vw,15px);line-height:1.25}
+}
 </style></head><body><div class="stars" aria-hidden="true" id="stars"></div><div class="left-tools"><button id="fullscreen" class="quiet fullscreen" aria-label="Enter full screen">⛶ Full screen</button><button id="toolbar-menu" class="quiet" hidden>← Menu</button></div><div class="utility"><button id="volume-trigger" class="quiet volume-trigger" aria-label="Sound Volume" aria-expanded="false">♪</button><button id="music-toggle" class="quiet" aria-pressed="true">Music: On</button><button id="voice-toggle" class="quiet" aria-pressed="true">Voice: On</button><a class="more" href="https://vk.com/school_english_kit" target="_blank" rel="noopener noreferrer">More games ↗</a></div><div id="volume-panel" class="volume-panel" hidden><label for="music-volume">Sound Volume <span id="volume-value">50%</span></label><input id="music-volume" type="range" min="0" max="100" value="50" aria-label="Sound Volume"></div><audio id="music" src="./audio/music.mp3" loop preload="auto" autoplay></audio><audio id="voice" preload="auto"></audio><main id="app"></main><script>
 const bank={
  "A1": [
-  [
-   "What are you like?",
-   "I'm brave and active.",
-   "I'm kind and friendly.",
-   "I'm clever and curious.",
-   "I'm confident and ambitious."
-  ],
-  [
-   "What do you usually do after school?",
-   "I play sports.",
-   "I spend time with my friends.",
-   "I read books or do puzzles.",
-   "I practise my favourite hobby."
-  ],
-  [
-   "What can you do well?",
-   "I can climb and jump.",
-   "I can work in a team.",
-   "I can solve difficult puzzles.",
-   "I can lead a team."
-  ],
-  [
-   "What have you got in your magic bag?",
-   "I've got a magic sword.",
-   "I've got some snacks for my friends.",
-   "I've got a book of spells.",
-   "I've got a powerful magic wand."
-  ],
-  [
-   "What do you enjoy doing?",
-   "Exploring new places.",
-   "Looking after animals.",
-   "Learning new languages.",
-   "Taking part in competitions."
-  ],
-  [
-   "What is your favourite subject at Hogwarts?",
-   "Flying, because it's exciting.",
-   "Care of Magical Creatures, because I love animals.",
-   "Astronomy, because I love stars and planets.",
-   "Potions, because I want to make powerful potions."
-  ],
-  [
-   "Where would you like to spend a day?",
-   "In a mysterious forest.",
-   "On a farm with animals.",
-   "In a huge library.",
-   "In a beautiful castle."
-  ],
-  [
-   "Your classmate is sad. What do you say?",
-   "Don't be afraid!",
-   "I'm here for you.",
-   "What's the problem?",
-   "You can do it!"
-  ],
-  [
-   "What are you doing at the Hogwarts party?",
-   "I'm dancing.",
-   "I'm chatting with my friends.",
-   "I'm watching a magic show.",
-   "I'm playing a party game to win a prize."
-  ],
-  [
-   "Choose a pet for your room at Hogwarts.",
-   "A strong and brave dog.",
-   "A sweet and friendly cat.",
-   "A quiet and clever owl.",
-   "A beautiful and unusual snake."
-  ],
-  [
-   "What do you never leave home without?",
-   "My trainers.",
-   "My phone to call my friends.",
-   "My notebook.",
-   "My lucky charm."
-  ],
-  [
-   "What do you want to be in the future?",
-   "A firefighter.",
-   "A vet.",
-   "A scientist.",
-   "A business owner."
-  ]
+ [
+  "Which magic power would you like to have?",
+  "I want to fly.",
+  "I want to help sick people.",
+  "I want to speak all languages.",
+  "I want to become invisible."
  ],
+ [
+  "Choose your favourite lesson at Hogwarts.",
+  "Flying on a broomstick.",
+  "Looking after magic animals.",
+  "Learning about stars and planets.",
+  "Making magic potions."
+ ],
+ [
+  "Which words would you like your friends to use about you?",
+  "Brave and active.",
+  "Kind and friendly.",
+  "Clever and creative.",
+  "Confident and strong."
+ ],
+ [
+  "Your friend is sad. What do you say?",
+  "Let's go and do something fun!",
+  "I'm here for you.",
+  "What's the problem?",
+  "Don't give up! You can do it!"
+ ],
+ [
+  "Choose a book to read.",
+  "A book about adventures.",
+  "A book about friendship.",
+  "A book about the world.",
+  "A book about famous people."
+ ],
+ [
+  "You can have one magic pet. Which one do you choose?",
+  "A brave little dragon.",
+  "A friendly magic cat.",
+  "A talking owl.",
+  "A fast magic snake."
+ ],
+ [
+  "There is a party at Hogwarts. What would you like to do?",
+  "Dance and play games.",
+  "Meet new people.",
+  "Watch a magic show.",
+  "Take part in a competition."
+ ],
+ [
+  "Choose a place to visit.",
+  "A dark forest.",
+  "A beautiful garden with friends.",
+  "An old castle with secret rooms.",
+  "A big city full of magic shops."
+ ],
+ [
+  "You find a magic box. What do you hope is inside?",
+  "A map of a secret place.",
+  "Presents for my friends.",
+  "A book of magic spells.",
+  "A very special magic wand."
+ ],
+ [
+  "You get 100 gold coins. What do you do with them?",
+  "Buy a ticket for an adventure.",
+  "Buy presents for my friends.",
+  "Buy something to learn with.",
+  "Save them for something big."
+ ],
+ [
+  "You have a difficult task. What do you do?",
+  "I try to do it.",
+  "I ask a friend for help.",
+  "I look for more information.",
+  "I make a plan."
+ ],
+ [
+  "What is important to you?",
+  "Trying new things.",
+  "Helping other people.",
+  "Learning something new.",
+  "Doing my best."
+ ]
+],
  "A2": [
   [
    "How did you spend your last weekend?",
@@ -369,7 +377,7 @@ preferAssets();
 const hat=()=>`<img class="hat" alt="An enchanted wizard hat" src="${typeof frames!=='undefined'&&frames[0].complete&&frames[0].naturalWidth?frames[0].src:art["hat-1"]}">`;
 const app=document.querySelector('#app');let level='A1', speaking=true,questions=[],position=0,selected=null,scores=[0,0,0,0],tieOptions=null,run=0;
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function menu(){clearReveal();stopVoice();introPlayed=false;toolbarMenu.hidden=true;run++;app.className='home-screen';app.innerHTML=`<div class="kicker">Hogwarts · English Edition</div><div class="home-heading"><h1 class="game-title"><img class="title-art" src="${art.title}" alt="The Sorting Hat"></h1><p class="muted">Discover your Hogwarts house</p></div>${hat()}<section class="home-controls"><h2>Choose your English level</h2><div class="levels">${['A1','A2','B1'].map((l,i)=>`<button data-level="${l}" class="${level===l?'active':''}" aria-pressed="${level===l}"><b>${l}</b><small>${['Beginner','Elementary','Pre-Intermediate'][i]}</small></button>`).join('')}</div><div class="settings"><label><input type="checkbox" id="support" ${speaking?'checked':''}> Speaking support</label></div><button class="primary" id="start">Start the ceremony</button><p class="muted">8 questions · Choose one answer each time.<br>There are no right or wrong answers.</p><p class="muted" style="font-size:11px">Unofficial classroom game · Just for fun</p></section><span class="hat-hint">☞ Tap the Sorting Hat to hear it speak!</span>`;app.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;app.querySelectorAll("[data-level]").forEach(x=>{const active=x.dataset.level===level;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))})});app.querySelector('#support').onchange=e=>speaking=e.target.checked;app.querySelector('#start').onclick=start;const hatEl=app.querySelector('.hat');hatEl.tabIndex=0;hatEl.setAttribute('role','button');hatEl.setAttribute('aria-label','Replay the Sorting Hat introduction');hatEl.onclick=()=>{if(!voiceJob)greet(true)};hatEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hatEl.click()}};frame(0)}
+function menu(){clearReveal();stopVoice();introPlayed=false;toolbarMenu.hidden=true;run++;app.className='home-screen';app.innerHTML=`<div class="kicker">Hogwarts · English Edition</div><div class="home-heading"><h1 class="game-title"><img class="title-art" src="${art.title}" alt="The Sorting Hat"></h1><p class="muted"><span class="desktop-house-tagline">Discover your Hogwarts house</span><span class="mobile-hat-prompt">☞ Tap the Sorting Hat to hear it speak!</span></p></div>${hat()}<section class="home-controls"><h2>Choose your English level</h2><div class="levels">${['A1','A2','B1'].map((l,i)=>`<button data-level="${l}" class="${level===l?'active':''}" aria-pressed="${level===l}"><b>${l}</b><small>${['Beginner','Elementary','Pre-Intermediate'][i]}</small></button>`).join('')}</div><div class="settings"><label><input type="checkbox" id="support" ${speaking?'checked':''}> Speaking support</label></div><button class="primary" id="start">Start the ceremony</button><p class="muted">8 questions · Choose one answer each time.<br>There are no right or wrong answers.</p><p class="muted" style="font-size:11px">Unofficial classroom game · Just for fun</p></section><span class="hat-hint">☞ Tap the Sorting Hat to hear it speak!</span>`;app.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;app.querySelectorAll("[data-level]").forEach(x=>{const active=x.dataset.level===level;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))})});app.querySelector('#support').onchange=e=>speaking=e.target.checked;app.querySelector('#start').onclick=start;const hatEl=app.querySelector('.hat');hatEl.tabIndex=0;hatEl.setAttribute('role','button');hatEl.setAttribute('aria-label','Replay the Sorting Hat introduction');hatEl.onclick=()=>{if(!voiceJob)greet(true)};hatEl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hatEl.click()}};frame(0)}
 function start(){quizGeometry=null;run++;clearReveal();stopVoice();reactionQueue=shuffle([1,2,3,4,5,6]);lastReaction=0;toolbarMenu.hidden=false;scores=[0,0,0,0];position=0;selected=null;tieOptions=null;/* balanced selection across interests, values, relationships and challenges */const groups=[[0,1,2,3,5,7,9,10],[4,8,11],[6],[9,10]];const chosen=new Set();for(const g of groups){const available=g.filter(x=>!chosen.has(x));if(available.length)chosen.add(shuffle(available)[0])}for(const i of shuffle(bank[level].map((_,i)=>i)))if(chosen.size<8)chosen.add(i);questions=shuffle([...chosen]).map(i=>bank[level][i]);showQuestion()}
 let quizGeometry=null;
 function fitQuestion(){
