@@ -284,6 +284,29 @@ header .navBtns .gamesLink{height:3.84cqw;background:#ffdf8e;box-shadow:none;col
 }
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.navBtns .musicSwitch[aria-pressed=true]{color:#164836;background:#ffd473;box-shadow:inset 0 0 0 2px #fff3b7}
+@media(min-width:951px) and (min-height:561px){
+ main{width:min(96vw,164dvh,2200px)}
+ #screen,.end{min-height:58cqw}
+ #screen .cover{height:58cqw}
+ .coverCopy{top:8.2cqw}
+ header{height:5.65cqw;grid-template-columns:1fr 24cqw 1fr}
+ .page,#screen.pantry .page{gap:.82cqw;padding:.92cqw 2.5cqw 1.12cqw}
+ .actions{gap:.5cqw;min-height:8.8cqw}
+ .foodBtn{padding:.4cqw .1cqw}
+ .foodBtn img{height:5.25cqw}
+ .choice{min-height:5cqw;padding-block:.42em}
+ .choice.tool{padding-block:.12em}
+}
+@media(max-width:950px) and (max-aspect-ratio:11/10){
+ .coverCopy .brand,.endCopy .brand{font-size:2.8cqw;left:2cqw}
+ .coverCopy .brand svg,.endCopy .brand svg{display:none}
+ .navBtns .gamesLink,header .navBtns .gamesLink{font-size:2.85cqw;padding:0 .58em}
+ .navBtns,.cover .navBtns,.end .navBtns{gap:1cqw}
+ header{gap:1.8cqw;padding:0 2cqw}
+ .hudText{font-size:2.95cqw}
+}
+@media(max-height:560px) and (min-aspect-ratio:11/10){header{grid-template-columns:1fr 22cqw 1fr;padding:0 1.5cqw}header .navBtns{gap:.53cqw}header .navBtns .gamesLink{font-size:1.54cqw}}
 </style></head>
 <body><main><section id="screen"><div style="margin:auto">Loading the kitchen…</div></section></main>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
@@ -1335,6 +1358,7 @@ const lines=['Wash the potatoes and carrots.','Pour water into the pot. Boil the
 const examples=['Wash the potatoes.','Boil the eggs.','Peel the potato.','Chop the carrot.','Add the peas.','Mix the salad.','Pour water into the pot.'];
 const wordIds=words.map((_,i)=>i);
 const icons={
+ music:'<path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="5.8" cy="17.7" rx="3.2" ry="2.55" fill="currentColor"/><ellipse cx="17.8" cy="14.7" rx="3.2" ry="2.55" fill="currentColor"/>',
  hat:'<path d="M6 14a5 5 0 1 1 1.2-9.8 5.3 5.3 0 0 1 9.6 0A5 5 0 1 1 18 14v7H6z"/><path d="M6 17h12M10 17l-.7-5M14 17l.7-5"/>',
  sound:'<path d="M3 9v6h4l5 4V5L7 9zM15.8 8.7a5 5 0 0 1 0 6.6M18.9 5.6a9 9 0 0 1 0 12.8"/>',
  mute:'<path d="M3 9v6h4l5 4V5L7 9zM16 9l6 6m0-6-6 6"/>',
@@ -1363,9 +1387,70 @@ const sat=x=>Math.min(1,Math.max(0,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>sat(t)*
 function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const settings={sound:true},reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let audio,master;
-function audioReady(){
- if(!settings.sound)return;
- try{if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.46;master.connect(audio.destination)}
+let musicOn=false,musicBus,holidayLoop;
+function holidayAudio(){
+ const sr=24000,beat=60/80,bar=3*beat;
+ const chords=[[48,55,60,64],[43,55,59,62],[45,52,57,60],[41,53,57,60],[38,53,57,62],[43,53,59,62],[40,52,55,59],[41,53,57,62]];
+ const tune=[
+ [0,76,79,84,83],[1,81,79,74],[2,76,81,84,88],[3,86,84,81],
+ [4,77,76,74,77],[6,79,76,71],[3,72,77,81,79],[5,74,71,67],
+ [0,76,79,84,88],[1,86,83,79],[2,84,81,76,79],[3,81,77,72],
+ [4,74,77,81,84],[5,83,81,79,74],[0,76,79,72],[0,72],
+ [3,81,84,88,89],[6,88,84,79],[4,86,84,81,77],[0,79,76,72],
+ [3,77,81,84],[2,88,84,81,79],[4,77,74,69],[5,71,74,79],
+ [0,84,79,76,79],[1,83,79,74],[2,81,76,72,76],[3,77,81,84],
+ [4,86,81,77,74],[5,79,83,86,83],[0,84,79,76],[0,72]];
+ const len=Math.round(sr*bar*tune.length),buf=audio.createBuffer(2,len,sr),L=buf.getChannelData(0),R=buf.getChannelData(1),bank=new Map();
+ function play(n,at,level,kind,pan){
+  const key=kind*128+n;
+  if(!bank.has(key)){
+   const f=440*2**((n-69)/12),a=new Float32Array(sr*(kind===0?3:2.25));
+   for(let i=0;i<a.length;i++){
+    const t=i/sr,x=2*Math.PI*f*t;
+    a[i]=(1-Math.exp(-t*[8,85,220][kind]))*Math.exp(-t*[1.75,2.5,3.2][kind])*
+      (Math.sin(x)+.18*Math.sin(2.002*x)*Math.exp(-t*3)+(kind===2?.24*Math.sin(3.02*x)*Math.exp(-t*4):.085*Math.sin(3*x)))*Math.min(1,(a.length-i)/2300);
+   }
+   bank.set(key,a)
+  }
+  const a=bank.get(key),start=Math.round(at*sr);
+  for(let j=0;j<a.length;j++){const i=(start+j)%len,v=a[j]*level;L[i]+=v*(1-pan);R[i]+=v*(1+pan)}
+ }
+ tune.forEach(([id,...notes],i)=>{
+  const at=i*bar,[low,...ch]=chords[id];
+  play(low,at,.079,0,-.13);
+  ch.forEach((n,j)=>{play(n,at+beat*(.5+j*.5),.036,1,.19-j*.15);if(i%2===0)play(n,at+.04*j,.014,0,.12)});
+  notes.forEach((n,j)=>{
+    const start=at+beat*(notes.length===4?[0,1,1.5,2][j]:j);
+    play(n,start,j===0?.072:.054,1,.08);
+    if(j===0&&i%2===0)play(n+12,start+.018,.019,2,-.26)
+  });
+  if(i%4===3){play(ch[1]+24,at+beat*2,.017,2,.27);play(ch[2]+24,at+beat*2.5,.014,2,-.22)}
+ });
+ for(let j=len-1;j>=0;j--){const k=(j+len-6750)%len;L[j]+=.105*R[k];R[j]+=.105*L[k]}
+ return buf
+}
+function musicUI(){
+ document.querySelectorAll('.musicSwitch').forEach(b=>{
+  b.setAttribute('aria-pressed',String(musicOn));b.title=musicOn?'Pause music':'Play music';b.setAttribute('aria-label',b.title)
+ })
+}
+function musicLevel(){
+ if(!musicBus)return;
+ musicBus.gain.setTargetAtTime(musicOn&&!document.hidden?.56:0,audio.currentTime,.085)
+}
+function toggleMusic(){
+ audioReady(true);if(!audio)return;
+ if(!holidayLoop){
+  musicBus=audio.createGain();musicBus.gain.value=0;musicBus.connect(audio.destination);
+  holidayLoop=audio.createBufferSource();holidayLoop.buffer=holidayAudio();holidayLoop.loop=true;holidayLoop.connect(musicBus);holidayLoop.start()
+ }
+ musicOn=!musicOn;musicLevel();musicUI()
+}
+document.addEventListener('visibilitychange',musicLevel)
+
+function audioReady(force=false){
+ if(!settings.sound&&!musicOn&&force!==true)return;
+ try{if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=settings.sound ? .46 : 0;master.connect(audio.destination)}
  if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
 }
 function fx(name){
@@ -1423,6 +1508,7 @@ function setSound(b){let label=settings.sound?'Mute sounds':'Turn on sounds';b.i
 function nav(parent,cover=false){
  const group=el('div','navBtns','',parent);addGamesLink(group);
  if(cover)iconBtn(group,'help','Как играть',()=>dialog(true));else iconBtn(group,'home','Kitchen menu',()=>dialog(false));
+ const song=iconBtn(group,'music','Play music',toggleMusic);song.classList.add('musicSwitch');musicUI();
  const sound=iconBtn(group,'sound','Sound',()=>{settings.sound=!settings.sound;audioReady();if(master)master.gain.value=settings.sound ? .46 : 0;setSound(sound);fx('tap')});setSound(sound);
  if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
  const full=iconBtn(group,'full','Full screen',async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch{full.hidden=true}});
