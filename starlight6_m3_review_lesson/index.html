@@ -1637,6 +1637,423 @@ html.wlLock.wlGutter{scrollbar-gutter:stable}
 @media(max-height:510px){#wordPanel[data-size=full],#wordPanel[data-size=lesson]{height:95vh;height:95dvh}}
 
 </style>
+<style id="workspace-sizing">
+:where(body:not(.overview-mode)) .promptVisual{display:contents}
+/* Usable area below the measured toolbar. All growing sections keep their intrinsic minimum size. */
+@media screen and (min-width:961px) and (min-height:610px) {
+body:not(.overview-mode){--u:clamp(0px,min((100vw - 1300px) / 600,(100dvh - 770px) / 310),3.6px);--spacing:clamp(8px,1.4dvh,32px);--edge:clamp(9px,1.95dvh,44px);--prose:calc(19px + 6 * var(--u));--small-ui:calc(14px + 3 * var(--u));--ui:calc(15px + 3 * var(--u))}
+body:not(.overview-mode) main.wrap{display:flex;flex-direction:column;min-height:calc(100vh - var(--header-height) - 1px);min-height:calc(100dvh - var(--header-height) - 1px);max-width:none;width:min(calc(100% - clamp(42px,6.75vw,240px)),max(1180px,168dvh));padding:var(--edge) 0!important}
+body:not(.overview-mode) main.wrap .screen.active,body:not(.overview-mode) main.wrap .screen.active>.body,body:not(.overview-mode) .screen.active .stage{display:flex;flex-direction:column;flex:1 0 auto;min-width:0}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.hero{flex:none;align-items:center;padding:calc(10px + 9 * var(--u)) calc(24px + 10 * var(--u))!important}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.hero h2{font-size:clamp(29px, min(3vw,4.55dvh),84px)!important;line-height:1.13!important;margin:2px 0!important}
+body:not(.overview-mode) main.wrap .screen.active>.hero .eyebrow{font-size:calc(11px + 3 * var(--u))!important}
+body:not(.overview-mode) main.wrap .screen.active>.hero .time{font-size:calc(13px + 3 * var(--u))!important;padding:calc(8px + 3 * var(--u)) calc(14px + 4 * var(--u))}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.body{padding:var(--spacing) calc(21px + 9 * var(--u)) calc(14px + 9 * var(--u))!important}
+:where(body:not(.overview-mode)) .screen.active .stage>*{flex-shrink:0}
+:where(body:not(.overview-mode)) .screen.active .stage>.taskbar,:where(body:not(.overview-mode)) .screen.active #audioTop>.taskbar{margin-block:0!important}
+:where(body:not(.overview-mode)) .screen.active .stage>.taskbar~:not([hidden]),:where(body:not(.overview-mode)) .screen.active .stage>.tools,:where(body:not(.overview-mode)) #view4 #investigate,:where(body:not(.overview-mode)) #view4 .record{margin-block-start:var(--spacing)}
+:where(body:not(.overview-mode)) .screen.active .stage .taskbar .instruction{font-size:calc(19px + 4.7 * var(--u))!important}
+:where(body:not(.overview-mode)) .screen.active .stage .instruction .num,:where(body:not(.overview-mode)) .screen.active .stage .qnum{min-width:calc(24px + 5 * var(--u));height:calc(26px + 5 * var(--u));font-size:calc(13px + 3 * var(--u))!important}
+:where(body:not(.overview-mode)) .screen.active .stage button.btn,:where(body:not(.overview-mode)) .screen.active .stage button.pill{font-size:var(--ui)!important;min-height:calc(39px + 9 * var(--u));padding:calc(8px + 2 * var(--u)) calc(14px + 6 * var(--u));line-height:1.26}
+:where(body:not(.overview-mode)) .screen.active .stage .info,:where(body:not(.overview-mode)) .screen.active .stage .mini-help summary{font-size:var(--small-ui)!important}
+:where(body:not(.overview-mode)) .screen.active .stage .taskbar .pill,:where(body:not(.overview-mode)) #view3 .taskbar .gNavigator .btn,:where(body:not(.overview-mode)) #view3 .taskbar .gNavigator .pill,:where(body:not(.overview-mode)) #view0 .taskbar .switches button[data-fr]{font-size:var(--small-ui)!important;padding-inline:calc(11px + 4 * var(--u))}
+:where(body:not(.overview-mode)) .screen.active .stage .ru{font-size:calc(12px + 2.6 * var(--u))!important;padding:calc(5px + 1.5 * var(--u)) calc(7px + 2 * var(--u))}
+:where(body:not(.overview-mode)) .screen.active .stage .tools,:where(body:not(.overview-mode)) .screen.active .stage .actions,:where(body:not(.overview-mode)) .screen.active .stage .switches{gap:calc(7px + 4 * var(--u))}
+:where(body:not(.overview-mode)) .top .step span{font-size:calc(13px + 3 * var(--u))}
+:where(body:not(.overview-mode)) .top .step b{font-size:calc(11px + 2.6 * var(--u));width:calc(23px + 5 * var(--u));height:calc(23px + 5 * var(--u))}
+:where(body:not(.overview-mode)) .top .step{min-height:calc(40px + 9 * var(--u))}
+:where(body:not(.overview-mode)) .top .top-inner :is(#teacherBtn,#overviewBtn,#fullBtn,#resetBtn,.more-materials){font-size:calc(13px + 3 * var(--u));min-height:calc(40px + 8 * var(--u))}
+:where(body:not(.overview-mode)) .top .brand{font-size:calc(30px + 6 * var(--u))}
+:where(body:not(.overview-mode)) .top .top-sub{font-size:calc(12px + 2 * var(--u))}
+:where(body:not(.overview-mode)) .top .steps,:where(body:not(.overview-mode)) .top .top-inner{gap:calc(7px + 4 * var(--u))}
+:where(body:not(.overview-mode)) .top .steps{padding-bottom:calc(9px + 3 * var(--u))}
+:where(body:not(.overview-mode)) .top .top-inner{padding-block:calc(7px + 3 * var(--u))}
+/* Flashcards: keep the complete square artwork and give its label and controls space of their own. */
+:where(body:not(.overview-mode)) #view0 .flash-grid{flex:1 0 auto;gap:calc(12px + 6 * var(--u));align-items:stretch;grid-auto-rows:1fr}
+:where(body:not(.overview-mode)) #view0 .fc{padding:calc(8px + 5 * var(--u)) calc(8px + 4 * var(--u)) calc(6px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .turn{flex:1 0 auto;display:flex;align-items:stretch}
+:where(body:not(.overview-mode)) #view0 .flip-rotor{flex:1 0 auto;grid-template-columns:minmax(0,1fr)}
+:where(body:not(.overview-mode)) #view0 .fc-front{gap:0;align-items:center}
+:where(body:not(.overview-mode)) #view0 .fc-front img,:where(body:not(.overview-mode)) #view0 .fc-front .spriteArt{width:100%;max-width:100%;height:auto;object-fit:contain;aspect-ratio:1;flex-shrink:0;border-radius:calc(8px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .fc-front strong,:where(body:not(.overview-mode)) #view0 .fc-back strong{font-size:clamp(17px,min(1.89vw,3.32dvh),62px);line-height:1.22;letter-spacing:-.024em}
+:where(body:not(.overview-mode)) #view0 .fc-front strong{min-height:calc(54px + 18 * var(--u));flex:1 0 auto;padding-block:10px}
+:where(body:not(.overview-mode)) #view0 .fc-back{gap:calc(14px + 10 * var(--u));padding:calc(10px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .fc-back small{font-size:calc(11px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .fc-back em{font-size:calc(18px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .fc-actions{padding:calc(6px + 4 * var(--u)) 3px 0;flex:none;min-height:clamp(42px,6.7dvh,112px)}
+:where(body:not(.overview-mode)) #view0 .fc-actions .fliptext{font-size:calc(15px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .fc-actions button.square{width:clamp(32px,5.3dvh,84px);height:clamp(32px,5.3dvh,84px)}
+:where(body:not(.overview-mode)) #view0 .fc-actions svg,:where(body:not(.overview-mode)) #view1 button.voice svg{width:calc(20px + 5 * var(--u));height:calc(20px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .wordHead .pill{min-height:calc(30px + 7 * var(--u));font-size:var(--small-ui)!important}
+:where(body:not(.overview-mode)) #view0 .wordbank{padding:calc(7px + 6 * var(--u)) calc(10px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .clozelist{flex:1 0 auto;gap:calc(7px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .cloze{font-size:var(--prose);padding:calc(6px + 3 * var(--u)) calc(14px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .cloze .wordblank,:where(body:not(.overview-mode)) #view0 .wordbank .wtoken{font-size:calc(18px + 5.6 * var(--u));min-height:calc(34px + 10 * var(--u))}
+:where(body:not(.overview-mode)) #view0 .cloze .wordblank{width:calc(150px + 48 * var(--u));vertical-align:middle}
+:where(body:not(.overview-mode)) #view0 .cloze .wordblank:empty::before{content:'\00a0'}
+:where(body:not(.overview-mode)) #view0 .wordbank .wtoken{padding:calc(6px + 3 * var(--u)) 6px}
+/* Matching: keep both columns on exactly the same four tracks, including the space for translations. */
+:where(body:not(.overview-mode)) #view1 .pair-grid{flex:1 0 auto;align-items:stretch;gap:calc(16px + 8 * var(--u));--note:clamp(27px,3.86dvh,58px);--piece:calc(41px + 12 * var(--u))}
+:where(body:not(.overview-mode)) #view1 .beginnings,:where(body:not(.overview-mode)) #view1 .endings{align-content:stretch;align-items:stretch;grid-template-rows:auto repeat(4,minmax(calc(var(--piece) + var(--note) + 2px),1fr));position:static;gap:calc(6px + 5 * var(--u));padding:calc(12px + 7 * var(--u))}
+:where(body:not(.overview-mode)) #view1 .pair-grid h3{font-size:calc(19px + 6 * var(--u));margin:0 0 calc(3px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view1 .pair-grid .pairrow{grid-template-rows:minmax(var(--piece),1fr) var(--note);gap:2px}
+:where(body:not(.overview-mode)) #view1 .pair-grid .target,:where(body:not(.overview-mode)) #view1 .pair-grid .ending,:where(body:not(.overview-mode)) #view1 .pair-grid .used-end{min-height:var(--piece)}
+:where(body:not(.overview-mode)) #view1 .pair-grid .target>*,:where(body:not(.overview-mode)) #view1 .pair-grid .ending,:where(body:not(.overview-mode)) #view1 .pair-grid .used-end{padding-block:4px;font-size:clamp(19px,min(1.92vw,3.22dvh),52px)}
+:where(body:not(.overview-mode)) #view1 .ending,:where(body:not(.overview-mode)) #view1 .used-end{margin-block-end:calc(var(--note) + 2px)}
+:where(body:not(.overview-mode)) #view1 .pairrow .match-extra{font-size:clamp(14px,min(1.24vw,1.98dvh),32px)}
+:where(body:not(.overview-mode)) #view1 .match-extra .square{height:100%;width:calc(33px + 9 * var(--u))}
+:where(body:not(.overview-mode)) #view1 .speakIndex{gap:calc(7px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view1 .speakIndex button.pill{font-size:clamp(15px,min(1.45vw,2.22dvh),38px)!important}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic{flex:1 0 auto;grid-template-columns:minmax(0,31%) minmax(0,1fr);padding:calc(13px + 8 * var(--u)) calc(23px + 12 * var(--u)) calc(13px + 8 * var(--u)) calc(13px + 8 * var(--u));gap:calc(22px + 13 * var(--u));min-height:224px;position:relative}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic .promptVisual{display:grid;container-type:size;place-items:center;align-self:stretch;min-height:166px;grid-template-columns:minmax(0,1fr)}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic img,:where(body:not(.overview-mode)) #view1 .promptPanel.withPic .spriteArt{grid-row:1;grid-column:1;width:min(100cqh,100cqw);height:auto;aspect-ratio:1;max-height:none;justify-self:center;object-fit:contain}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic h3{font-size:clamp(21px,min(2.08vw,3.65dvh),64px);margin:calc(8px + 6 * var(--u)) 0;min-height:2.65em}
+:where(body:not(.overview-mode)) #view1 .promptPanel .qmeta>span{font-size:var(--small-ui)}
+:where(body:not(.overview-mode)) #view1 .promptPanel .mini-help summary{font-size:var(--ui)!important}
+/* Verb memo and quick recall */
+:where(body:not(.overview-mode)) #view2 .memoBoard{--flex-board:1;flex:1 0 275px;min-height:275px;height:auto!important;gap:var(--spacing)}
+:where(body:not(.overview-mode)) #view2 .memogrid{gap:calc(8px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .rowtag{font-size:calc(12px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .frontface strong{font-size:clamp(17px,min(39cqh,17cqw),76px)}
+:where(body:not(.overview-mode)) #view2 .frontface small{font-size:clamp(11px,min(21cqh,8cqw),36px)}
+:where(body:not(.overview-mode)) #view2 .backface small{font-size:calc(12px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .backface>span{font-size:clamp(22px,54cqh,124px)}
+:where(body:not(.overview-mode)) #view2 .memoBottom{min-height:calc(39px + 9 * var(--u));margin-top:var(--spacing)}
+:where(body:not(.overview-mode)) #view2 .mCount,:where(body:not(.overview-mode)) #view2 #lastPair .soundpair{font-size:var(--ui)}
+:where(body:not(.overview-mode)) #view2 .quickList,:where(body:not(.overview-mode)) #view2 .quickTools{width:100%;max-width:min(94%,max(80%,830px));margin-inline:auto}
+:where(body:not(.overview-mode)) #view2 .quickList{flex:1 0 auto;gap:calc(8px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .quickLine{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:calc(15px + 8 * var(--u));padding:calc(8px + 3 * var(--u)) calc(19px + 9 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .quickLine label{font-size:calc(23px + 7 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .quickLine label small{font-size:calc(17px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .quickLine .quickArrow{font-size:calc(27px + 9 * var(--u));margin-right:1.1vw}
+:where(body:not(.overview-mode)) #view2 .responseBox input,:where(body:not(.overview-mode)) #view3 .responseBox input{font-size:calc(19px + 6 * var(--u));padding:calc(8px + 5 * var(--u)) calc(32px + 6 * var(--u)) calc(8px + 5 * var(--u)) calc(12px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view2 .responseIcon,:where(body:not(.overview-mode)) #view3 .responseIcon{font-size:var(--prose)}
+}
+@media screen and (min-width:961px) and (min-height:610px) {
+/* Past tenses, transformations and personal writing */
+:where(body:not(.overview-mode)) #view3 .glist,:where(body:not(.overview-mode)) #view3 .transformList{flex:1 0 auto;gap:var(--spacing);align-items:stretch}
+:where(body:not(.overview-mode)) #view3 .glist .grow{position:relative;display:flex;flex-direction:column;justify-content:center;padding:calc(9px + 7 * var(--u)) calc(13px + 9 * var(--u));min-height:82px}
+:where(body:not(.overview-mode)) #view3 .grow .gline{font-size:var(--prose);gap:calc(8px + 4 * var(--u));min-width:0}
+:where(body:not(.overview-mode)) #view3 .grow .gline>div{line-height:1.82}
+:where(body:not(.overview-mode)) #view3 .grow .gline .ru{margin:0;min-width:calc(35px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .glist .grow .grammarNote{top:auto;right:calc(13px + 9 * var(--u));bottom:calc(8px + 6 * var(--u));font-size:calc(13px + 3 * var(--u))!important;min-width:calc(35px + 6 * var(--u));min-height:23px}
+:where(body:not(.overview-mode)) #view3 .gline em{font-size:.9em}
+:where(body:not(.overview-mode)) #view3 .gline input.gap{font-size:.965em;width:7.45em;line-height:1.32;padding:.23em .32em}
+:where(body:not(.overview-mode)) #view3 .gline input.tiny{width:4.9em}
+:where(body:not(.overview-mode)) #view3 .gline input[data-gap="0-0"],:where(body:not(.overview-mode)) #view3 .gline input[data-gap="2-0"],:where(body:not(.overview-mode)) #view3 .gline input[data-gap="4-1"],:where(body:not(.overview-mode)) #view3 .gline input[data-gap="5-0"]{width:5.8em}
+:where(body:not(.overview-mode)) #view3 .formSet{margin-bottom:0}
+:where(body:not(.overview-mode)) #view3 .formSet .switches .pill{font-size:var(--small-ui)!important;min-height:calc(32px + 8 * var(--u));padding-block:calc(5px + 2 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .transform{padding:calc(9px + 8 * var(--u)) calc(17px + 8 * var(--u));gap:calc(20px + 13 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .transformLabel{font-size:calc(16px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .formSource{font-size:calc(21px + 7 * var(--u));padding-inline-start:calc(33px + 5 * var(--u));margin-top:calc(6px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .transformHelp{margin-top:calc(4px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .transformHelp span,:where(body:not(.overview-mode)) #view3 .transformHelp .plain{font-size:var(--small-ui)!important}
+:where(body:not(.overview-mode)) #view3 .singleWrite{display:flex;flex-direction:column;flex:1 0 auto;width:100%;max-width:min(100%,max(880px,85%));margin:var(--spacing) auto 0}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard{flex:1 0 auto;padding:calc(14px + 10 * var(--u)) calc(22px + 14 * var(--u));margin:var(--spacing) 0;gap:calc(8px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard .qtext{font-size:calc(22px + 7 * var(--u));min-height:2.46em;line-height:1.33}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard textarea{flex:1 0 auto;height:75px;min-height:75px;resize:vertical;font-size:calc(20px + 6 * var(--u));padding:calc(11px + 7 * var(--u)) calc(14px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .writeCard .writeHints{margin:0 0 5px}
+:where(body:not(.overview-mode)) #view3 .writeHints .mini-help summary,:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard .feedback.ok{font-size:var(--ui)!important}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard .feedback{height:calc(42px + 10 * var(--u))}
+:where(body:not(.overview-mode)) #view3 .singleWrite .faintNote{font-size:var(--small-ui);margin-top:var(--spacing)}
+:where(body:not(.overview-mode)) #view3 .writeTools .btn{min-height:calc(33px + 8 * var(--u))!important}
+/* Troy: reserve the player and the action row, scale illustrations without cropping. */
+:where(body:not(.overview-mode)) #view4 #audioTop{margin-top:0}
+:where(body:not(.overview-mode)) #view4 #investigate{flex:1 0 auto;display:flex;flex-direction:column}
+:where(body:not(.overview-mode)) #view4 #investigate>.tools,:where(body:not(.overview-mode)) #view4 #investigate .scoreTroy{margin-top:var(--spacing)}
+:where(body:not(.overview-mode)) #view4 .case-grid{flex:1 0 auto;min-width:0;gap:calc(14px + 7 * var(--u));align-items:stretch}
+:where(body:not(.overview-mode)) #view4 .case-grid.guessGrid{align-items:stretch;grid-template-columns:minmax(0,.82fr) minmax(0,1.48fr)}
+:where(body:not(.overview-mode)) #view4 #investigate .guessPicture,:where(body:not(.overview-mode)) #view4 #investigate .troyArt{container-type:size;align-self:stretch;justify-self:stretch;display:grid;justify-items:center;align-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;background:none;box-shadow:none;border:0;min-height:252px;width:100%;max-width:none;padding:0;gap:0}
+:where(body:not(.overview-mode)) #view4 #investigate .guessPicture .troyPicture,:where(body:not(.overview-mode)) #view4 #investigate .troyArt .troyPicture{width:min(100cqw - 24px,75cqh - 18px);height:auto;max-width:none!important;aspect-ratio:3/4;box-shadow:0 0 0 8px #fffbf4,0 0 0 9px #ddcbb6,0 6px 19px #5c342222;align-self:center}
+:where(body:not(.overview-mode)) #view4 #investigate .troyArt{grid-template-rows:minmax(0,1fr) auto;gap:8px}
+:where(body:not(.overview-mode)) #view4 #investigate .troyArt .troyPicture{width:min(100cqw - 24px,75cqh - 47px)}
+:where(body:not(.overview-mode)) #view4 .troyArt .plain{font-size:var(--ui)}
+:where(body:not(.overview-mode)) #view4 .case-grid:not(.reading)>.case-left{position:static;display:flex;flex-direction:column;justify-content:stretch}
+:where(body:not(.overview-mode)) #view4 .case-grid:not(.reading)>.case-left .troyArt{flex:1 0 auto}
+:where(body:not(.overview-mode)) #view4 .questionIntro{justify-content:center;padding:calc(23px + 19 * var(--u));gap:calc(13px + 9 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .questionIntro h3{font-size:clamp(26px,min(2.54vw,4.55dvh),78px)}
+:where(body:not(.overview-mode)) #view4 .questionIntro .sourceTag,:where(body:not(.overview-mode)) #view4 .lastPage .sourceTag{font-size:var(--small-ui)}
+:where(body:not(.overview-mode)) #view4 .questionIntro p,:where(body:not(.overview-mode)) #view4 .questionIntro i{font-size:calc(21px + 7 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .qstack{gap:calc(6px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view4 #qa .ask,:where(body:not(.overview-mode)) #view4 .guessGrid .qstack>.ask{display:flex;flex-direction:column;justify-content:center}
+:where(body:not(.overview-mode)) #view4 #qa .ask{padding:calc(5px + 3 * var(--u)) calc(11px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view4 #qa .qtext{font-size:calc(17px + 4 * var(--u));line-height:1.28}
+:where(body:not(.overview-mode)) #view4 #qa .qtext .ru{min-height:23px;padding-block:3px}
+:where(body:not(.overview-mode)) #view4 #qa .qoptions{margin-top:calc(4px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #view4 #qa .pick{min-height:calc(30px + 8 * var(--u));font-size:calc(15.5px + 3.4 * var(--u));padding:calc(4px + 1.5 * var(--u)) calc(6px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view4 #qa .qoptions .pick b,:where(body:not(.overview-mode)) #view4 #qa .oldAnswer,:where(body:not(.overview-mode)) #view4 #qa .qtext .plain,:where(body:not(.overview-mode)) #view4 #qa .oldAnswer .plain{font-size:calc(12px + 2.5 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qtext,:where(body:not(.overview-mode)) #view4 .finishAsk i{font-size:calc(20px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .guessGrid .pick{font-size:calc(16px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .guessGrid .ask{padding:calc(12px + 9 * var(--u)) calc(16px + 9 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .guessGrid .ask.questionIntro{padding:calc(23px + 19 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .guessGrid .talked,:where(body:not(.overview-mode)) #view4 .guessGrid .talklinks summary,:where(body:not(.overview-mode)) #view4 .twoMarks span{font-size:var(--small-ui)}
+:where(body:not(.overview-mode)) #view4 .lastPage h3{font-size:calc(29px + 9 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .lastPage p{font-size:calc(19px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .lastPage .small{font-size:calc(16px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .case-grid.reading{align-items:start}
+:where(body:not(.overview-mode)) #view4 .reader #storyScroll{font-size:calc(18px + 4.5 * var(--u));line-height:1.46}
+:where(body:not(.overview-mode)) #view4 .reader h3{font-size:calc(23px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .oralDetails button.plain,:where(body:not(.overview-mode)) #view4 .readNote{font-size:calc(13px + 2.5 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .case-grid.reading .qstack{align-self:stretch}
+/* Module digest. Ordinary lists still grow when there are more entries. */
+:where(body:not(.overview-mode)) #view5 .digmenu{gap:calc(8px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #view5 .lookup,:where(body:not(.overview-mode)) #view5 .digest-export,:where(body:not(.overview-mode)) #view5 #digBody{margin-top:var(--spacing);margin-bottom:0}
+:where(body:not(.overview-mode)) #view5 .lookup input,:where(body:not(.overview-mode)) #view5 .lookup select,:where(body:not(.overview-mode)) #s7 #digestForm input{font-size:calc(16px + 4 * var(--u));padding:calc(9px + 3 * var(--u)) calc(12px + 5 * var(--u))}
+:where(body:not(.overview-mode)) #view5 .lookup select{flex-basis:clamp(256px,25%,650px)}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-export{padding:calc(8px + 6 * var(--u)) calc(14px + 7 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-export h3{font-size:calc(16px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-export .small,:where(body:not(.overview-mode)) #s7 #view5 .digest-export p{font-size:var(--small-ui)}
+:where(body:not(.overview-mode)) #view5 #digBody{flex:1 0 auto;display:flex;flex-direction:column}
+:where(body:not(.overview-mode)) #view5 #digBody:has(.dgBar){margin-top:0}
+:where(body:not(.overview-mode)) #view5 .dgBar{margin-block:calc(6px + 4 * var(--u));font-size:var(--small-ui)}
+:where(body:not(.overview-mode)) #view5 .dgBar button{font-size:var(--small-ui)}
+:where(body:not(.overview-mode)) #s7 #view5 .listedGrid{flex:1 0 auto;gap:calc(8px + 6 * var(--u));grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,1fr)}
+:where(body:not(.overview-mode)) #s7 #view5:has([data-tab="lesson"][aria-pressed="true"]) .listedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(body:not(.overview-mode)) #s7 #view5 .listed{display:flex;align-items:center}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listHead{width:100%;min-height:0;padding:calc(6px + 4 * var(--u)) calc(12px + 7 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .sourceTag{font-size:calc(12px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .dgTitle{font-size:clamp(16px,min(1.46vw,2.55dvh),47px)}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .dgTitle[lang]{font-size:calc(15px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listCount{font-size:var(--ui)}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listCount:after{width:calc(26px + 8 * var(--u));height:calc(26px + 8 * var(--u));font-size:calc(21px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .verbref td,:where(body:not(.overview-mode)) #s7 #view5 .verbref th{font-size:calc(17px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-rule{gap:calc(8px + 5 * var(--u));padding:calc(15px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-rule p{font-size:calc(15px + 3 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-rule h3,:where(body:not(.overview-mode)) #s7 #view5 .digest-rule .digest-formula{font-size:calc(16px + 3.5 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-personal{flex:1 0 auto;display:flex;flex-direction:column;gap:calc(12px + 8 * var(--u));padding:calc(18px + 11 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-personal .small,:where(body:not(.overview-mode)) #s7 #view5 .tools .small,:where(body:not(.overview-mode)) #s7 #view5 .digest-list li{font-size:calc(16px + 4 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-form label,:where(body:not(.overview-mode)) #s7 #view5 .digest-word-text small{font-size:var(--small-ui)}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-form input,:where(body:not(.overview-mode)) #s7 #view5 .digest-form .btn{height:calc(43px + 14 * var(--u))}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-empty{flex:1 0 auto;display:grid;place-items:center;background:#faf5ec;border:1px dashed #d8c1af;border-radius:12px;min-height:61px}
+}
+@media screen and (min-width:961px) and (min-height:610px) {
+/* Reading still has its own text scroll area. Keep the answer controls beside the corresponding question. */
+:where(body:not(.overview-mode)) #view4 .case-grid.reading{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.34fr)}
+:where(body:not(.overview-mode)) #view4 .reading .case-left{display:flex;flex-direction:column;align-self:stretch;min-height:308px;overflow:visible;max-height:calc(100dvh - var(--header-height) - 103px)}
+:where(body:not(.overview-mode)) #view4 .reading .reader{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+:where(body:not(.overview-mode)) #view4 .reading .reader #storyScroll{flex:1 1 0;min-height:0;max-height:none;overflow:auto}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:0 10px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .qtext{grid-row:1;grid-column:1;font-size:calc(16.5px + 3 * var(--u));line-height:1.18}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .oldAnswer{grid-row:1;grid-column:2;gap:9px;margin:0}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .qoptions{grid-column:1/-1}
+:where(body:not(.overview-mode)) #view4 .reading #qa .pick{font-size:calc(15px + 2.8 * var(--u));line-height:1.2;gap:4px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .qoptions .pick i{width:11px;min-width:11px}
+:where(body:not(.overview-mode)) #view4 .reading .reader .readNote{flex:none}
+:where(body:not(.overview-mode)) #view4 .case-grid:not(.reading):not(.guessGrid){grid-template-columns:minmax(0,.61fr) minmax(0,1.76fr)}
+:where(body:not(.overview-mode)) #s7 #view5:has([data-tab="lesson"][aria-pressed="true"]) .listedGrid .listed:last-child:nth-child(7){grid-column:1/-1}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-empty[hidden]{display:none!important}
+}
+@media screen and (min-width:961px) and (min-height:610px) and (max-height:915px) {
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.hero .eyebrow{display:none}
+:where(body:not(.overview-mode)) #view4 .record{padding-block:4px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask{padding-block:4px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .pick{min-height:28px;padding:4px}
+:where(body:not(.overview-mode)) #view4 .case-grid .qtext .ru{min-height:24px;padding-block:3px}
+:where(body:not(.overview-mode)) #view4 .reader .readTitle{margin-bottom:5px}
+:where(body:not(.overview-mode)) #view4 .reader .oralDetails{margin-bottom:6px}
+:where(body:not(.overview-mode)) #view4 .reader .readNote{padding-top:6px;margin-top:6px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .ask:not(.questionIntro){padding-block:9px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qtext{font-size:19px;line-height:1.34}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qoptions{margin-top:6px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qoptions .pick{padding-block:6px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .talklinks .mini-help{margin-top:8px}
+}
+@media screen and (min-width:961px) and (max-width:1219px) and (min-height:610px) {
+body:not(.overview-mode) main.wrap{width:calc(100% - 44px)}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.body{padding-inline:16px!important}
+:where(body:not(.overview-mode)) .top .step span{font-size:12px}
+:where(body:not(.overview-mode)) .screen.active .stage .taskbar .instruction{font-size:16.5px!important;gap:6px}
+:where(body:not(.overview-mode)) .screen.active .stage .taskbar .pill,:where(body:not(.overview-mode)) #view3 .taskbar .gNavigator .btn,:where(body:not(.overview-mode)) #view3 .taskbar .gNavigator .pill,:where(body:not(.overview-mode)) #view0 .taskbar .switches button[data-fr]{font-size:13px!important;padding-inline:8px!important}
+:where(body:not(.overview-mode)) #view3 .glist .grow{padding-inline:10px}
+:where(body:not(.overview-mode)) #view3 .glist .grow .grammarNote{right:10px}
+:where(body:not(.overview-mode)) #view3 .glist .gline{font-size:17px}
+:where(body:not(.overview-mode)) #view3 .formSource{font-size:18px}
+:where(body:not(.overview-mode)) #view3 .transformLabel{font-size:15px}
+:where(body:not(.overview-mode)) #view3 .transform{padding-inline:12px;gap:15px}
+:where(body:not(.overview-mode)) #view3 .responseBox input{font-size:17px}
+:where(body:not(.overview-mode)) #view4 .case-grid:not(.reading):not(.guessGrid){grid-template-columns:minmax(0,.51fr) minmax(0,1.86fr)}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qtext{font-size:18px}
+:where(body:not(.overview-mode)) #view4 .scoreTroy .btn{font-size:13px!important;padding-inline:8px}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listHead{padding-inline:9px}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listCount{gap:4px;font-size:13px}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .sourceTag{font-size:11px}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .dgTitle{font-size:16px}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listCount:after{width:22px;height:22px;font-size:17px}
+:where(body:not(.overview-mode)) #view0 .cloze{font-size:17px}
+:where(body:not(.overview-mode)) #view0 .cloze .wordblank{width:136px;font-size:17px}
+:where(body:not(.overview-mode)) #view0 .fc-actions .fliptext{font-size:13px}
+}
+@media screen and (min-width:961px) and (min-height:610px) and (max-height:760px),screen and (min-width:961px) and (max-width:1219px) and (min-height:610px) and (max-height:810px) {
+body:not(.overview-mode){--edge:9px;--spacing:8px}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.hero{padding-block:6px!important}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.body{padding-block:7px 10px!important}
+:where(body:not(.overview-mode)) .top .top-inner{padding-block:5px}
+:where(body:not(.overview-mode)) .top .brand{font-size:27px;line-height:1.26}
+:where(body:not(.overview-mode)) .top .top-inner :is(#teacherBtn,#overviewBtn,#fullBtn,#resetBtn,.more-materials){min-height:35px;height:35px}
+:where(body:not(.overview-mode)) .top .steps{padding-bottom:6px}
+:where(body:not(.overview-mode)) .top .step{min-height:36px;padding-block:5px!important}
+:where(body:not(.overview-mode)) .screen.active .stage button.btn,:where(body:not(.overview-mode)) .screen.active .stage .pill{min-height:36px}
+:where(body:not(.overview-mode)) #view4 #qa .ask{padding-block:4px}
+:where(body:not(.overview-mode)) #view4 #qa .qoptions{margin-top:3px}
+:where(body:not(.overview-mode)) #view4 .qstack{gap:5px}
+:where(body:not(.overview-mode)) #view4 #qa .pick{font-size:15px;line-height:1.21}
+:where(body:not(.overview-mode)) #view4 .record{padding-block:3px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask{padding-block:8px}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard{padding-block:11px}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard .qtext{font-size:20px}
+:where(body:not(.overview-mode)) #view0 .wordbank{padding-block:6px}
+}
+@media screen and (min-width:961px) and (min-height:610px) and (max-height:695px) {
+body:not(.overview-mode){--spacing:6px;--edge:6px}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.hero{padding-block:4px!important}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.hero h2{font-size:26px!important}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.hero .time{padding-block:5px!important}
+body:not(.overview-mode) main.wrap :is(#s2,.screen).active>.body{padding-block:6px!important}
+:where(body:not(.overview-mode)) #view4 #qa .ask{padding-block:3px}
+:where(body:not(.overview-mode)) #view4 #qa .pick{min-height:25px;padding-block:2px;font-size:14.5px}
+:where(body:not(.overview-mode)) #view4 #qa .qtext{font-size:16px}
+:where(body:not(.overview-mode)) #view4 .qstack{gap:4px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask{padding-block:6px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qtext{font-size:17px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .ask .qoptions .pick{padding-block:4px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .talklinks .mini-help{margin-top:5px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .talklinks .talked{min-height:24px;padding-block:3px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .questionIntro{padding-block:15px;gap:10px}
+:where(body:not(.overview-mode)) #view4 #track audio{height:34px}
+:where(body:not(.overview-mode)) #view4 .record{padding-block:2px}
+:where(body:not(.overview-mode)) #view4 .record .replay{width:33px;height:33px}
+:where(body:not(.overview-mode)) #view0 .wordbank .wtoken{padding-block:4px}
+:where(body:not(.overview-mode)) #view0 .cloze{padding-block:4px}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard{gap:5px}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard textarea{height:65px;min-height:65px}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard .feedback{height:37px}
+}
+/* Landscape screens with limited height */
+@media screen and (min-width:961px) and (min-height:610px) {
+:where(body:not(.overview-mode)) #view0 .fc-actions button.square{width:clamp(31px,min(3.2vw,5.3dvh),84px);height:clamp(31px,min(3.2vw,5.3dvh),84px)}
+:where(body:not(.overview-mode)) #view2 .quickTools{justify-content:flex-start}
+:where(body:not(.overview-mode)) #view2 .quickTools #quickScore{display:block;min-width:60px;text-align:center;margin-inline-start:auto}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask:not(.lastPage){padding-block:calc(8px + 6 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask .qoptions{margin-top:calc(6px + 2 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask .qoptions .pick{padding-block:calc(5px + 2 * var(--u))}
+:where(body:not(.overview-mode)) #view4 .reading .case-left{max-height:calc(100dvh - var(--header-height) - 106px)}
+:where(body:not(.overview-mode)) #view4 .reading .reader #storyScroll{scrollbar-gutter:stable}
+:where(body:not(.overview-mode)) #view4 .reading .reader .readNote{font-size:calc(13px + 2 * var(--u))}
+}
+@media screen and (min-width:961px) and (min-height:610px) and (max-height:756px),screen and (min-width:961px) and (max-width:1219px) and (min-height:610px) and (max-height:810px){
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask{padding:3px 7px;column-gap:5px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .qtext{font-size:15.75px;gap:6px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .qoptions{gap:4px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .pick{padding:3px 4px;font-size:14.5px;gap:3px;min-height:25px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .oldAnswer{gap:5px;font-size:11.5px}
+:where(body:not(.overview-mode)) #view4 .reading .reader{padding:10px 12px}
+:where(body:not(.overview-mode)) #view4 .reading .reader h3{font-size:20px}
+:where(body:not(.overview-mode)) #view4 .reading .reader .readNote{margin-top:5px;padding-top:4px}
+:where(body:not(.overview-mode)) #view4 .reading .reader #storyScroll{font-size:17px}
+}
+@media screen and (min-width:961px) and (min-height:610px) and (max-height:698px) {
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask:not(.lastPage){padding:5px 12px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask .qoptions{margin-top:4px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask .qoptions .pick{padding-block:4px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .ask .talklinks{line-height:1.15}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .lastPage{padding:10px 13px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .lastPage p{font-size:17px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .lastPage .small{font-size:15px}
+:where(body:not(.overview-mode)) #view4 .guessGrid .qstack .twoMarks{margin-block:10px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask{padding-block:2px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .qtext{font-size:15px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .qoptions{margin-top:2px}
+:where(body:not(.overview-mode)) #view4 .reading #qa .ask .pick{font-size:14px;min-height:23px;padding-block:2px}
+:where(body:not(.overview-mode)) #view4 .reading .case-left{min-height:265px}
+}
+@media screen and (min-width:961px) and (max-aspect-ratio:6/5) and (min-height:970px) {
+:where(body:not(.overview-mode)) #view0 .flash-grid{display:flex;flex-wrap:wrap;justify-content:center;align-content:stretch;column-gap:14px;row-gap:12px}
+:where(body:not(.overview-mode)) #view0 .flash-grid .fc{width:calc((100% - 28px) / 3);max-width:calc(44dvh - 192px)}
+:where(body:not(.overview-mode)) #view0 .fc-front strong,:where(body:not(.overview-mode)) #view0 .fc-back strong{font-size:clamp(21px,2.4vw,36px)}
+:where(body:not(.overview-mode)) #view0 .fc-actions{min-height:52px}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(165px,1fr) auto;gap:15px;padding:20px 30px}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic h3{font-size:clamp(23px,2.6vw,40px)}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic .promptVisual{min-height:165px}
+:where(body:not(.overview-mode)) #view3 .glist{grid-template-columns:minmax(0,1fr)}
+:where(body:not(.overview-mode)) #view3 .glist .grow .gline{font-size:clamp(19px,1.9vw,31px)}
+:where(body:not(.overview-mode)) #view4 .case-grid.guessGrid:has(.questionIntro){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(265px,1fr) auto}
+:where(body:not(.overview-mode)) #view4 .case-grid.guessGrid .questionIntro{padding:24px}
+}
+@media screen and (min-width:641px) and (max-width:960px) and (min-height:830px) {
+body:not(.overview-mode) main.wrap{display:flex;flex-direction:column;padding:10px 19px!important;min-height:calc(100svh - var(--header-height) - 1px)}
+:where(body:not(.overview-mode)) .screen.active,:where(body:not(.overview-mode)) .screen.active>.body,:where(body:not(.overview-mode)) .screen.active .stage{display:flex;flex-direction:column;flex:1 0 auto}
+:where(body:not(.overview-mode)) #view0 .flash-grid{flex:1 0 auto;display:flex;align-items:stretch;align-content:stretch;flex-wrap:wrap;justify-content:center}
+:where(body:not(.overview-mode)) #view0 .flash-grid .fc{width:calc((100% - 22px) / 3);max-width:max(162px,calc(48svh - 249px))}
+:where(body:not(.overview-mode)) #view0 .fc .turn{display:flex;flex:1 0 auto}
+:where(body:not(.overview-mode)) #view0 .fc-front strong{padding-block:5px;min-height:38px}
+:where(body:not(.overview-mode)) #view0 .clozelist,:where(body:not(.overview-mode)) #view1 .pair-grid,:where(body:not(.overview-mode)) #view2 .quickList,:where(body:not(.overview-mode)) #view3 .transformList,:where(body:not(.overview-mode)) #view3 .glist{flex:1 0 auto}
+:where(body:not(.overview-mode)) #view1 .pair-grid{align-items:stretch}
+:where(body:not(.overview-mode)) #view1 .beginnings,:where(body:not(.overview-mode)) #view1 .endings{position:static;align-content:stretch;align-items:stretch;grid-template-rows:auto repeat(4,minmax(85px,1fr))}
+:where(body:not(.overview-mode)) #view1 .pairrow{grid-template-rows:minmax(46px,1fr) 37px}
+:where(body:not(.overview-mode)) #view1 .ending,:where(body:not(.overview-mode)) #view1 .used-end{margin-bottom:39px}
+:where(body:not(.overview-mode)) #view1 .pair-grid .target>*,:where(body:not(.overview-mode)) #view1 .pair-grid .ending,:where(body:not(.overview-mode)) #view1 .pair-grid .used-end{font-size:22px}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic{flex:1 0 auto;grid-template-columns:1fr;grid-template-rows:minmax(145px,1fr) auto;gap:11px;padding:16px 22px}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic .promptVisual{display:grid;container-type:size;place-items:center;min-height:145px;align-self:stretch;grid-template-columns:minmax(0,1fr)}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic img,:where(body:not(.overview-mode)) #view1 .promptPanel.withPic .spriteArt{grid-column:1;width:min(100cqh,100cqw);height:auto;max-height:none;aspect-ratio:1}
+:where(body:not(.overview-mode)) #view1 .promptPanel.withPic h3{font-size:22px}
+:where(body:not(.overview-mode)) #view2 .quickList,:where(body:not(.overview-mode)) #view2 .quickTools,:where(body:not(.overview-mode)) #view3 .singleWrite{width:100%}
+:where(body:not(.overview-mode)) #view2 .quickLine label{font-size:23px}
+:where(body:not(.overview-mode)) #view2 .quickLine input{font-size:19px}
+:where(body:not(.overview-mode)) #view2 .quickTools{justify-content:flex-start}
+:where(body:not(.overview-mode)) #view2 #quickScore{display:block;margin-left:auto}
+:where(body:not(.overview-mode)) #view3 .singleWrite,:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard{display:flex;flex-direction:column;flex:1 0 auto}
+:where(body:not(.overview-mode)) #view3 .singleWrite .writeCard textarea{flex:1 0 auto}
+:where(body:not(.overview-mode)) #view3 .grow{display:flex;flex-direction:column;justify-content:center}
+:where(body:not(.overview-mode)) #view3 .glist .grow{padding-block:9px}
+:where(body:not(.overview-mode)) #view3 .glist .grow .grammarNote{top:auto;bottom:9px}
+:where(body:not(.overview-mode)) #view3 .glist .grow .gline{line-height:1.43}
+:where(body:not(.overview-mode)) #view4 #investigate:has(.questionIntro){display:flex;flex-direction:column;flex:1 0 auto}
+:where(body:not(.overview-mode)) #view4 .case-grid.guessGrid:has(.questionIntro){flex:1 0 auto;grid-template-columns:1fr;grid-template-rows:minmax(145px,1fr) auto}
+:where(body:not(.overview-mode)) #view4 .case-grid.guessGrid:has(.questionIntro) .guessPicture{align-self:stretch;container-type:size;min-height:145px;width:100%;max-width:none;display:grid;place-items:center;grid-template-columns:1fr;box-shadow:none;background:none;border:none}
+:where(body:not(.overview-mode)) #view4 .case-grid.guessGrid:has(.questionIntro) .troyPicture{width:min(100cqw,75cqh);max-width:none}
+:where(body:not(.overview-mode)) #view5 #digBody{flex:1 0 auto;display:flex;flex-direction:column}
+:where(body:not(.overview-mode)) #view5 #digBody .listedGrid{flex:1 0 auto;grid-auto-rows:minmax(64px,1fr)}
+:where(body:not(.overview-mode)) #view5 #digBody .listed{display:flex;align-items:center}
+:where(body:not(.overview-mode)) #view5 #digBody .listed .listHead{width:100%}
+}
+@media screen and (max-width:640px) and (min-height:735px) {
+body:not(.overview-mode) main.wrap:has(#s2.active .quickList),body:not(.overview-mode) main.wrap:has(#s1.active .pair-grid){display:flex;flex-direction:column;min-height:calc(100svh - var(--header-height) - 1px)}
+:where(body:not(.overview-mode)) :is(#s1,#s2).active:has(.quickList,.pair-grid),:where(body:not(.overview-mode)) :is(#s1,#s2).active:has(.quickList,.pair-grid) .body,:where(body:not(.overview-mode)) :is(#s1,#s2).active:has(.quickList,.pair-grid) .stage{display:flex;flex-direction:column;flex:1 0 auto}
+:where(body:not(.overview-mode)) #view2 .quickList,:where(body:not(.overview-mode)) #view1 .pair-grid{flex:1 0 auto;width:100%}
+:where(body:not(.overview-mode)) #view2 .quickLine{padding-inline:10px}
+:where(body:not(.overview-mode)) #view2 .quickLine .responseBox input{padding-block:clamp(7px,1.18svh,15px)}
+:where(body:not(.overview-mode)) #view1 .pair-grid{align-items:stretch}
+:where(body:not(.overview-mode)) #view1 .beginnings,:where(body:not(.overview-mode)) #view1 .endings{align-content:stretch;align-items:stretch;grid-template-rows:auto repeat(4,minmax(88px,1fr));position:static}
+:where(body:not(.overview-mode)) #view1 .pairrow{grid-template-rows:minmax(46px,1fr) 40px}
+:where(body:not(.overview-mode)) #view1 .ending,:where(body:not(.overview-mode)) #view1 .used-end{margin-bottom:42px}
+}
+/* Contain long words on the card without reducing the illustration. */
+body.overview-mode .promptVisual{display:contents}
+@media screen and (min-width:961px) and (min-height:610px){
+:where(body:not(.overview-mode)) #view0 .fc-front,:where(body:not(.overview-mode)) #view0 .fc-back{container-type:inline-size}
+:where(body:not(.overview-mode)) #view0 .fc-front strong,:where(body:not(.overview-mode)) #view0 .fc-back strong{font-size:min(11.35cqw,clamp(17px,min(1.9vw,3.32dvh),62px));word-break:normal;overflow-wrap:normal;text-wrap:balance}
+:where(body:not(.overview-mode)) #view4 .reader #storyScroll::-webkit-scrollbar{width:7px}
+:where(body:not(.overview-mode)) #view4 .reader #storyScroll::-webkit-scrollbar-thumb{background:#c8ab8c;border-radius:4px}
+:where(body:not(.overview-mode)) #view4 .reader #storyScroll::-webkit-scrollbar-track{background:#f7eddf;border-radius:4px}
+}
+@media screen and (min-width:961px) and (max-aspect-ratio:6/5) and (min-height:970px) {
+:where(body:not(.overview-mode)) #view0 .fc-front strong,:where(body:not(.overview-mode)) #view0 .fc-back strong{font-size:min(11.35cqw,clamp(21px,2.4vw,38px))}
+}
+@media screen and (min-width:641px) and (max-width:960px) and (min-height:830px) {
+:where(body:not(.overview-mode)) #view4 .qstack{gap:6px}
+:where(body:not(.overview-mode)) #view4 #qa .ask{padding-block:6px}
+:where(body:not(.overview-mode)) #view4 #qa .qoptions{margin-top:4px}
+:where(body:not(.overview-mode)) #view4 #qa .qoptions .pick{padding-block:4px;min-height:30px}
+:where(body:not(.overview-mode)) #view4 .case-grid:not(.guessGrid) .troyPicture{max-width:78px}
+:where(body:not(.overview-mode)) #s7 .digest-grid.listedGrid{gap:7px}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-export{padding-block:8px;margin-block:8px}
+:where(body:not(.overview-mode)) #s7 #view5 .lookup{margin-top:9px}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listHead{padding:7px 11px;min-height:54px}
+:where(body:not(.overview-mode)) #s7 #view5 .listed .listHead .dgTitle{font-size:17px}
+:where(body:not(.overview-mode)) #s7 #view5 .digest-export p{margin-bottom:0}
+:where(body:not(.overview-mode)) #s7 #view5 #digBody{margin-top:0}
+}
+</style>
 </head><body><header class="top"><div class="top-inner"><div class="brand">Starlight<i> 6</i><span style="font-size:14px;letter-spacing:0;color:#d8e3ce"> ✳</span></div><div class="top-sub">MODULE 3<br/> REVISION</div><div class="spacer"></div><button aria-pressed="false" id="teacherBtn" title="Show teacher notes and optional answer keys">Teacher: OFF</button><button id="mobileMenu" aria-expanded="false" aria-controls="headerTools" title="More lesson controls">☰ Menu</button><div id="headerTools" class="header-tools"><button id="overviewBtn" title="Show all lesson frames">▦ Overview</button><button class="desktop-only" id="fullBtn" title="Enter full screen">⛶ Full screen</button><a class="more-materials" href="https://vk.ru/school_english_kit" target="_blank" rel="noopener noreferrer">More materials ↗</a><button id="resetBtn" aria-label="Reset lesson" title="Reset all answers">↻</button></div></div><nav aria-label="Lesson sections" class="steps" id="steps"></nav></header>
 <main class="wrap"><section class="screen active" id="s0" data-view="0">
  <div class="hero"><div><div class="eyebrow">01 / Vocabulary · Module 3</div><h2>Great people and legends</h2><p>From talented artists to mysterious creatures. How many words do you remember?</p></div><div class="time">07 MIN</div></div>
@@ -1846,7 +2263,7 @@ function renderOral(){
  let i=state.oral,[title,q,ru,start,ideas,pic]=oralQs[i],phrase=pairs[i].slice(0,2).join(' '),done=state.oralDone.includes(i);
  $('#view1').innerHTML=instr(2,'Choose a question and answer it aloud.','Выбери один или два вопроса. Послушай выражение и используй его в ответе. Если нужно, открой перевод вопроса и подсказки.',pairTabs(2))+
  `<div class="speakIndex">${pairSets.flat().map(j=>`<button class="pill" data-oral="${j}" aria-pressed="${i===j}">${state.oralDone.includes(j)?'✓ ':''}${pairs[j].slice(0,2).join(' ')}</button>`).join('')}</div>
- <article class="promptPanel ${pic?'withPic':''}">${illustration(pic)}<div><div class="qmeta"><span>${pad(pairSets.flat().indexOf(i)+1)} / 08　·　${title}</span>${voiceButton(i+15,phrase)}<button class="ru" data-toggle="oralRu">RU</button></div>
+ <article class="promptPanel ${pic?'withPic':''}"><div class="promptVisual">${illustration(pic)}</div><div><div class="qmeta"><span>${pad(pairSets.flat().indexOf(i)+1)} / 08　·　${title}</span>${voiceButton(i+15,phrase)}<button class="ru" data-toggle="oralRu">RU</button></div>
  <h3>${q.replace(phrase,`<i>${phrase}</i>`)}</h3>
  <p class="explain" lang="ru" id="oralRu" hidden>${ru} · ${phrase} — ${pairs[i][2]}</p>
  <details class="mini-help"><summary>Start your answer</summary><p>${start}</p></details> <details class="mini-help"><summary>Ideas</summary><p>${ideas}</p></details></div></article>
@@ -2038,11 +2455,12 @@ function memoStep(i,z){
 function fitBoard(){
  const b=$('#view2 .memoBoard');
  if(!b||state.step!==2||overview||!b.getClientRects().length)return;
+ if(getComputedStyle(b).getPropertyValue('--flex-board').trim()==='1'){if(b.style.height)b.style.removeProperty('height');return;}
  const t=$('.top').offsetHeight, h=window.innerHeight;
  const head=$('#s2 .hero').offsetHeight,info=$('#view2 .taskbar').offsetHeight,footer=$('#view2 .memoBottom').offsetHeight;
  let extras=$('#ru3').hidden?0:$('#ru3').offsetHeight+7;
  let rem=h-t-head-info-footer-extras-parseFloat(getComputedStyle($('#s2')).getPropertyValue('--memoSpace')||'96');
- b.style.height=Math.max(innerWidth<=600&&innerHeight>485?235:innerHeight<480?85:190,Math.min(rem,540))+'px'
+ b.style.height=Math.max(innerWidth<=600&&innerHeight>485?235:innerHeight<480?85:190,rem)+'px'
 }
 const watchBoard=new ResizeObserver(()=>fitBoard());watchBoard.observe($('.top'));watchBoard.observe($('#view2'));window.addEventListener('resize',fitBoard);
 
