@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer">
 <title>Our Year Wrapped • School English Kit</title>
 <meta name="description" content="Share memories and New Year wishes with your class on six interactive boards. Choose prompts for A1, A2 or B1.">
@@ -356,22 +356,25 @@ dialog.guide{width:min(726px,92vw)}
 .choices-menu .menu-item{gap:7px;min-width:0;line-height:1.24;min-height:56px}
 .choices-menu .menu-item span{flex:1;min-width:0}
 .choices-menu .menu-item:disabled{opacity:.65}
-#prompt-preview{margin:12px 0 5px;display:grid;gap:3px;min-height:56px;border-radius:11px;padding:7px 12px;background:#eaf3e9;align-content:center}
-.word-ideas{color:#126142;font-size:.95rem;font-weight:800;line-height:1.35}
-.sample-answer{font-size:.92rem;font-weight:650;line-height:1.34}
+body:not(.phone) .sign-row{margin-top:12px}
+.question-fields{display:grid;gap:6px;margin-top:10px}
+.question-fields input{font-weight:700;padding:8px 12px;background:#f2f9f1}
+.thinking{list-style:none;display:grid;gap:3px;padding:0;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.thinking li{position:relative;padding-left:15px;font-weight:700}
+.thinking li::before{content:'';position:absolute;top:.48em;left:0;background:#359070;border-radius:50%;width:6px;height:6px}
 .compose-dialog .guidance{overflow-wrap:anywhere}
 .compose-dialog .guidance b{font-size:1rem}
 #use-start{min-width:94px;white-space:nowrap}
 @media(max-height:640px){
  .choices-menu .menu-item{padding-block:3px;min-height:46px}
- #prompt-preview{min-height:45px;margin-top:8px;padding:5px 10px}
+  .question-fields{gap:4px;margin-top:6px}.question-fields input{padding-block:5px}
 }
 @media(max-width:900px){.level-picker button{min-width:40px;padding-inline:8px}}
 
 
 /* A pupil's phone is an input surface. Desktop selectors are unchanged. */
-body.phone{--sheet-gap:clamp(12px,4.3vw,22px);--safe: max(10px,env(safe-area-inset-bottom));--phone-fit:min(100dvh,var(--phone-h,100dvh));-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%;touch-action:manipulation}
-body.phone #stage{min-width:0;width:100%;height:100%;height:var(--phone-fit);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.phone{--sheet-gap:clamp(12px,4.3vw,22px);-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%;touch-action:manipulation}
+body.phone #stage{min-width:0;width:100%;height:100%;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 body.phone #sky{background-image:linear-gradient(#00222220,#00222220),var(--scene);background-position:center;background-size:cover;overflow:hidden}
 body.phone #sky::before,body.phone #sky::after{content:"";position:absolute;inset:0;background-image:var(--scene);background-position:left center;background-size:auto 100%;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(to right,#000 10%,transparent 52%);mask-image:linear-gradient(to right,#000 10%,transparent 52%)}
 body.phone #sky::after{background-position:right center;-webkit-mask-image:linear-gradient(to left,#000 10%,transparent 52%);mask-image:linear-gradient(to left,#000 10%,transparent 52%)}
@@ -420,25 +423,13 @@ body.phone #sky::after{background-position:right center;-webkit-mask-image:linea
 .pupil-topic.posted i{background:#117454;color:#fff}
 .pupil-topic:active:not(:disabled){transform:translateY(1px);background:#edf7ee}
 .phone #message{bottom:max(16px,env(safe-area-inset-bottom));background:#0c4e40;color:white;max-width:calc(100vw - 28px);width:max-content;white-space:normal;text-align:center;font-size:16px;box-shadow:0 4px 14px #0e322982}
-.phone dialog{position:fixed;margin:0 auto;left:0;right:0;bottom:auto;top:calc(var(--phone-y,0px) + var(--phone-h,100vh)/2);transform:translateY(-50%);width:min(464px,calc(100% - 22px));max-width:none;max-height:calc(var(--phone-h,100vh) - 22px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.phone dialog{position:fixed;margin:0 auto;left:0;right:0;bottom:auto;top:50%;transform:translateY(-50%);width:min(464px,calc(100% - 22px));max-width:none;max-height:calc(100dvh - 22px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .phone dialog::backdrop{background:#06241fd1;backdrop-filter:blur(3px)}
 .phone .modal-content{padding:clamp(14px,4.35vw,22px);padding-bottom:max(19px,env(safe-area-inset-bottom))}
 .phone .modal-head{gap:9px;margin:0 0 14px}
 .phone .modal-head h2{font:750 clamp(17px,4.5vw,21px)/1.31 var(--hand);letter-spacing:-.03em;gap:9px}
 .phone .modal-head .emoji{width:1.85em;height:1.85em}
 .phone .modal-head .square{margin-right:0;height:42px;width:42px}
-.phone .pupil-compose .modal-head{flex-direction:row-reverse;justify-content:flex-end}
-.phone .pupil-compose .modal-head h2{flex:1}
-.phone .pupil-compose .modal-head .square{background:#f1eadb}
-.phone .guidance{height:auto;margin:0 0 12px;min-height:0;line-height:1.37;font-size:15px;gap:5px;padding:12px;border-radius:13px;overflow-wrap:anywhere}
-.phone .guidance b{font-weight:900;color:#0a5942}
-.phone .guidance .muted{font-size:14px;font-weight:650;line-height:1.35}
-.phone .guidance .muted:empty{display:none}
-.phone .writing{align-items:center;min-height:34px;margin:2px 0 6px}
-.phone #use-start{border-radius:18px;padding:0 11px;min-height:36px;background:#e3f2e6;text-decoration:none;font-weight:900}
-.phone #write{min-height:100px;height:clamp(104px,16svh,134px);font-size:17px;line-height:1.45;padding:12px 13px 10px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px #49442123,0 3px 0 #76521e25;scroll-margin-block:10px}
-.phone #write::placeholder{color:#484634bf}
-.phone .remaining{font-size:13px}
 .phone .picker-line{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;align-items:center;gap:0;margin:5px 0 0}
 .phone .picker-line strong{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-width:0;overflow:hidden}
 .phone .picker-line:has(.swatch){grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px}
@@ -448,7 +439,6 @@ body.phone #sky::after{background-position:right center;-webkit-mask-image:linea
 .phone .picker-line button[aria-pressed=true]::before{box-shadow:0 0 0 2px #fffaf0,0 0 0 4px #147353}
 .phone .picker-line .swatch[aria-pressed=true]::after{content:'';width:12px;height:6px;transform:rotate(-45deg);border-bottom:2.5px solid #114b3a;border-left:2.5px solid #114b3a;margin-top:-3px}
 .phone .picker-line .emoji{pointer-events:none;height:clamp(20px,6.35vw,28px);width:clamp(20px,6.35vw,28px)}
-.phone .pupil-compose .row{gap:8px}
 .phone #signature{width:0;flex:1;max-width:none;font-size:16px;height:44px;padding:8px 10px}
 .phone .checkline{font-size:14px;gap:5px;min-height:44px;white-space:nowrap}
 .phone .checkline input{margin:0;flex:none}
@@ -461,7 +451,6 @@ body.phone #sky::after{background-position:right center;-webkit-mask-image:linea
  .pupil-topic{padding-inline:7px;gap:8px}
  .pupil-topic .emoji{width:28px;height:28px}
  .phone .modal-content{padding:12px 11px 16px}
- .phone .pupil-compose{width:calc(100% - 12px)}
  .phone .checkline{font-size:13px}
  .phone .checkline input{width:17px;height:17px}
 }
@@ -475,12 +464,9 @@ body.phone #sky::after{background-position:right center;-webkit-mask-image:linea
  .pupil-topics{gap:8px}
  .pupil-topic{padding-block:5px;min-height:clamp(50px,8.5vh,59px)}
  .phone .modal-head{margin-bottom:9px}
- .phone .guidance{margin-bottom:7px;padding:9px 10px;gap:2px}
- .phone #write{min-height:92px;height:94px}
  .phone .nt-action{margin-top:11px}
  .phone .picker-line{margin-top:1px}
  .phone .picker-line:has(.swatch){margin-top:8px}
- .phone .pupil-compose .modal-content{padding-block:12px 15px}
 }
 @media(orientation:landscape) and (min-width:640px){
  .phone .pupil-pick .pupil-wrap{max-width:768px;gap:11px}
@@ -493,58 +479,95 @@ body.phone #sky::after{background-position:right center;-webkit-mask-image:linea
  .phone .pupil-entry .pupil-gift{display:none}
  .phone .pupil-entry form{margin-top:12px}
 }
-.phone.short-keyboard .pupil-entry .pupil-gift{display:none}
-.phone.short-keyboard dialog{max-height:calc(var(--phone-h,100vh) - 10px)}
-/* Only the form's scrollport shrinks when the keyboard appears. */
-body.phone:has(.pupil-compose[open]) #stage{height:100%;overflow:hidden}
-.phone dialog.pupil-compose{
- --pad-top:max(9px,env(safe-area-inset-top));
- --pad-bottom:max(8px,env(safe-area-inset-bottom));
- --available:calc(var(--phone-h,100svh) - var(--pad-top) - var(--pad-bottom));
- top:calc(var(--phone-y,0px) + var(--pad-top));bottom:auto;transform:none;
- max-height:var(--available);margin-block:0;overflow:hidden;overflow-anchor:none;
+/* The phone editor has a single scroll surface. Height media queries for the
+   lobby do not participate in the edit page's layout. */
+html.writing-note,html.writing-note body.phone,html.writing-note body.phone #stage{
+ height:auto;min-height:100%;overflow:visible;overflow-anchor:none;
 }
-.phone .pupil-compose .modal-content{
- display:flex;flex-direction:column;min-height:0;max-height:var(--available);padding:0;
+html.writing-note{scrollbar-width:none;overscroll-behavior-y:none}
+html.writing-note::-webkit-scrollbar{width:0}
+#note-page{
+ --page-height:100svh;
+ --space:clamp(10px,calc(var(--page-height)*.054 - 24px),23px);
+ --note-pad:clamp(13px,4.2vw,21px);
+ display:flex;flex-direction:column;align-items:center;
+ min-height:var(--page-height);width:100%;
+ padding:max(var(--space),env(safe-area-inset-top)) clamp(11px,3.6vw,20px) max(var(--space),env(safe-area-inset-bottom));
+ gap:var(--space);
 }
-.phone .pupil-compose .compose-fields{
- flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
- overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto;
- scrollbar-width:thin;scroll-padding-block:6px;
- padding:clamp(12px,4vw,18px) clamp(11px,4vw,18px) 2px;
+#note-page .pupil-logo{font-size:clamp(23px,6.9vw,32px);flex:none}
+#note-page .note-sheet{
+ width:min(100%,455px);padding:var(--note-pad);flex:1;display:flex;flex-direction:column;
+ gap:var(--space);max-height:820px;
 }
-.phone .pupil-compose .modal-head{margin-bottom:10px}
-.phone .pupil-compose .guidance{height:auto;min-height:0;padding:10px 12px;margin:0 0 8px;gap:4px}
-.phone .pupil-compose .writing{margin:0 0 5px;min-height:34px}
-.phone .pupil-compose #write{
- height:clamp(96px,27vw,110px);min-height:0;max-height:none;
- display:block;overflow-y:auto;resize:none;scroll-margin-block:4px;
- font-size:17px;line-height:1.4;padding:10px 12px;field-sizing:fixed;
+.note-heading,.note-heading h1{display:flex;align-items:center;min-width:0;gap:10px}
+.note-heading h1{font-size:clamp(17px,4.6vw,21px);line-height:1.25;letter-spacing:-.026em;text-align:left;overflow-wrap:anywhere}
+.note-heading .emoji{width:1.85em;height:1.85em}
+.note-heading .square{width:42px;height:42px;background:#f2ebdc;border-radius:13px;flex:none}
+.note-starter{position:relative;margin-top:calc(.76 * var(--space));min-height:40px;display:flex;align-items:center;gap:9px;justify-content:space-between}
+.note-starter strong{font:900 clamp(16px,4.3vw,18px)/1.28 Nunito,Arial,sans-serif;overflow-wrap:anywhere;color:#075849}
+#note-page #use-start{background:#ddefdf;color:#075849;text-decoration:none;line-height:1;flex:none;padding:0 8px;border-radius:12px;font-size:14px;font-weight:900;width:98px;height:39px}
+#note-paper{margin-top:calc(.68 * var(--space));background:var(--paper);border-radius:15px;box-shadow:inset 0 0 0 1px #74593421,0 3px 0 #725a2926;padding:0 clamp(9px,3.2vw,15px) 8px}
+#note-page #write{
+ display:block;box-sizing:border-box;background:transparent;width:100%;min-height:0;max-height:none;
+ height:clamp(99px,calc(var(--page-height) * .145),125px);
+ font:550 17px/1.43 var(--hand);padding:12px 0 3px;border-radius:0;border:0;
+ resize:none;field-sizing:fixed;overflow-y:auto;scroll-margin-block:8px;outline:none;color:#193d34
 }
-.phone .pupil-compose .remaining{min-width:60px;flex:none;text-align:right;white-space:nowrap}
-.phone .pupil-compose .picker-line{margin-top:4px}
-.phone .pupil-compose .picker-line:has(.swatch){margin-top:7px}
-.phone .pupil-compose .compose-foot{
- flex:none;background:var(--cream);padding:0 clamp(11px,4vw,18px) 13px;
+#note-page #write::placeholder{color:#454330b8}
+#note-paper:focus-within{box-shadow:inset 0 0 0 2px #14765c,0 3px 0 #725a2926}
+.note-meta{position:relative;display:flex;align-items:center;justify-content:flex-end;height:21px;margin:0 0 5px}
+#note-page .remaining{margin:0;font-weight:800;line-height:1;font-size:13px;color:#465644;white-space:nowrap}
+#note-page .suberror:not(:empty){
+ display:block;position:absolute;bottom:0;left:-3px;right:-3px;
+ padding:5px 7px;border-radius:7px;background:#fff4ee;color:#982434;z-index:1;font-size:14px;line-height:1.22;margin:0
 }
-.phone .pupil-compose .suberror,.phone .pupil-compose .suberror:empty{
- display:flex;align-items:center;height:38px;margin:0;line-height:1.26;
- overflow:auto;font-size:14px;
+#note-page .sign-row{border-top:1px dashed #405e443d;padding-top:7px;gap:8px}
+#note-page #signature{height:39px;font-size:16px;border-color:#4c604335;padding:7px 9px;background:#ffffffa8;color:#123c2e}
+#note-page #signature::placeholder{color:#475a4c}
+#note-page .checkline{min-height:40px;line-height:1.1;font-weight:850}
+.note-extra{min-width:0;display:flex;flex-flow:column;flex:1;gap:var(--space);justify-content:space-around}
+#note-page .thinking{gap:6px;font-size:clamp(15px,4.1vw,17px);color:#174f42;padding:12px 13px;border-radius:14px;background:#e5f2e6;line-height:1.28}
+#note-page .thinking li{font-weight:800}
+.note-style{display:grid;gap:7px}
+#note-page .picker-line{margin:0;gap:1px}
+#note-page .picker-line button{height:46px}
+#note-page .picker-line .swatch:active{transform:none}
+#note-page #pin{font-size:17px;height:49px;flex:none;margin-bottom:3px}
+/* Hiding prompts in the middle of a draft must not shift the text area. */
+.no-starters #note-page .note-starter strong{visibility:hidden}
+.no-starters #note-page #use-start{display:inline-flex;visibility:hidden}
+.no-starters #note-page .note-starter:before{content:'Your note';position:absolute;left:0;font-size:17px;font-weight:900}
+.no-starters #note-page .thinking{display:none}
+#note-page.short-note .pupil-logo{display:none}
+#note-page.short-note.compact-note{--space:8px;padding-block:max(13px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
+#note-page.short-note.compact-note .note-heading{margin-top:3px}
+#note-page.short-note.compact-note .note-style{gap:2px}
+#note-page.compact-note{--space:10px;--note-pad:12px;padding-block:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom));gap:13px}
+#note-page.compact-note .pupil-logo{font-size:23px}
+#note-page.compact-note #write{height:88px;padding-top:9px;font-size:16px}
+#note-page.compact-note .note-starter{margin-top:5px}
+#note-page.compact-note .note-heading .square{width:38px;height:38px}
+#note-page.compact-note .thinking{padding:8px 10px;gap:3px;font-size:15px}
+#note-page.compact-note .note-style{gap:4px}
+#note-page.compact-note .picker-line button{height:42px}
+#note-page.compact-note #pin{height:45px}
+#note-page.compact-note .sign-row{padding-top:5px}
+@media(max-width:355px){
+ #note-page{padding-inline:8px}
+ #note-page .note-heading,#note-page .note-heading h1{gap:7px}
+ #note-page .note-heading .emoji{width:28px;height:28px}
+ #note-page .note-starter{gap:6px}
+ #note-page #use-start{width:92px}
+ #note-page .sign-row{gap:6px}
+ #note-page .checkline{font-size:14px}
 }
-.phone .pupil-compose .nt-action{padding:0;margin:0;position:static}
-.phone .pupil-compose #pin{height:45px}
-.phone .pupil-compose #signature{font-size:16px;scroll-margin-block:4px}
-.phone .pupil-compose .compose-fields:focus{outline:0}
-.phone .pupil-compose .compose-foot:has(:disabled){cursor:default}
-@media (max-width:358px){
- .phone .pupil-compose .compose-fields{padding-inline:10px}
- .phone .pupil-compose .checkline{gap:4px}
+@media(min-width:650px){
+ #note-page{--space:10px}
+ #note-page .pupil-logo{display:none}
+ #note-page .note-sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;max-height:445px;width:min(100%,920px)}
+ #note-page .note-extra{height:100%}
 }
-.phone .pupil-compose .guidance .muted{overflow-wrap:anywhere}
-.phone .pupil-compose .guidance .word-ideas{font-size:14px;line-height:1.3;color:#166448}
-.phone .pupil-compose .guidance b{font-size:15px;line-height:1.32}
-.phone .pupil-compose #use-start{height:35px;min-width:98px}
-.phone .pupil-compose .picker-line .swatch:active{transform:none}
 </style>
 </head>
 <body>
@@ -2889,60 +2912,60 @@ const codeClean=x=>String(x).trim();
 const codeOK=x=>typeof x==='string' && /^[1-9][0-9]{3}$/.test(x);
 const fmtCode=x=>x;
 const timeNow=()=>Date.now();
-// Only the selected level's prompt, ideas and example travel with each card.
+// Only the chosen starter and its two discussion questions travel with a card.
 const levels=['A1','A2','B1'];
 const defaultLevel='A2';
 const topicBank=[
  ['partying-face','My perfect winter holidays',{
-  A1:['I want to …',['go skating','play in the snow','see my friends'],'I want to make a snowman.'],
-  A2:['On my winter holidays, I’d like to …',['visit my cousins','go skiing','stay up late'],'On my winter holidays, I’d like to sleep till noon.'],
-  B1:['My perfect winter break would include …',['a ski trip','lazy mornings','a film night'],'My perfect winter break would include a trip to the mountains.']
+  A1:['This winter I want to …','What do you like doing in winter?','Who can join you?'],
+  A2:['I’d like to … with …','What would you do on a snowy day?','Who would you like to be with?'],
+  B1:['I’d spend my break …','What do you wish you had more time for?','Who would you share that time with?']
  }],
  ['green-heart','A wish for my classmates',{
-  A1:['I wish you …!',['good luck','lots of fun','a happy New Year'],'I wish you lots of presents!'],
-  A2:['I hope you all …',['have fun','make new friends','enjoy the holidays'],'I hope you all get lots of rest!'],
-  B1:['I hope the new year brings you …',['new adventures','good luck','more free time'],'I hope the new year brings you plenty of reasons to smile.']
+  A1:['I wish you lots of …!','What makes your friends smile?','What do they want for the new year?'],
+  A2:['I hope you all …!','What do your classmates want to learn next year?','What would be fun to do together?'],
+  B1:['I hope you get to …!','What have your classmates always wanted to try?','What would you love to see them achieve?']
  }],
  ['camera-with-flash','My best memory',{
-  A1:['I remember …',['our party','my birthday','a school trip'],'I remember our snowball fight.'],
-  A2:['My best memory is …',['our class party','a day at the beach','my first concert'],'My best memory is our trip to the zoo.'],
-  B1:['One moment I’ll always remember is …',['winning a match','meeting my best friend','our class trip'],'One moment I’ll always remember is my first time on stage.']
+  A1:['I remember …','What was fun this year?','Who was with you?'],
+  A2:['My best memory is …','What happened that day?','What made it special?'],
+  B1:['I’ll never forget …','If you could relive one day, which would it be?','What part do you remember most clearly?']
  }],
  ['pizza','My favourite food of the year',{
-  A1:['I love …',['pizza','pancakes','ice cream'],'I love chocolate cake.'],
-  A2:['My favourite dish this year was …',['cheese pizza','chicken soup','fruit salad'],'My favourite dish this year was pasta with cheese.'],
-  B1:['The best thing I ate this year was …',['homemade bread','street food','a new dessert'],'The best thing I ate this year was my aunt’s apple pie.']
+  A1:['This year I loved …','What did you eat on a special day?','Was it sweet or salty?'],
+  A2:['My favourite dish was …','Which meal would you like to have again?','Who did you share it with?'],
+  B1:['I’d love to eat … again.','Which dish reminds you of a great day this year?','What made it taste so good?']
  }],
  ['video-game','My favourite game of the year',{
-  A1:['I like playing …',['football','chess','hide-and-seek'],'I like playing cards.'],
-  A2:['This year I loved playing …',['board games','basketball','video games'],'This year I loved playing chess with my grandad.'],
-  B1:['The game I kept coming back to was …',['a card game','a team game','a puzzle game'],'The game I kept coming back to was table tennis.']
+  A1:['This year I played … a lot.','What did you play after school?','Who played with you?'],
+  A2:['I had the most fun playing …','Which game did you play for hours?','What made it so much fun?'],
+  B1:['I kept going back to …','Which game made you want one more round?','What kept you interested?']
  }],
  ['smiling-face-with-hearts','Someone who made me happy',{
-  A1:['… makes me happy.',['My friend','My sister','My teacher'],'My grandad makes me happy.'],
-  A2:['… made me happy when …',['Mum','My friend','we went skating','we met'],'My friend made me happy when she called me.'],
-  B1:['I’m grateful to … for …',['my friends','my coach','listening','believing in me'],'I’m grateful to my teacher for helping me speak up.']
+  A1:['… made me happy this year.','Who was kind to you?','What did you do together?'],
+  A2:['… made me happy when …','Who helped you this year?','What did they say or do?'],
+  B1:['I’m grateful to … for …','Who was there for you when you needed help?','How did they make your day better?']
  }],
  ['zany-face','The silliest thing I did',{
-  A1:['Oops! I …',['wore two different socks','called my teacher Mum'],'Oops! I wore my T-shirt backwards.'],
-  A2:['One day I …',['missed my bus stop','wore odd socks','got on the wrong bus'],'One day I put my phone in the fridge.'],
-  B1:['I still laugh about the time I …',['waved at a stranger','mixed up two names'],'I still laugh about the time I walked into the wrong class.']
+  A1:['One day I … by mistake!','What did you get wrong?','Who laughed with you?'],
+  A2:['I wanted to … but I …!','What did you plan to do?','What happened instead?'],
+  B1:['I can’t believe I …!','What seemed like a good idea at the time?','What made you laugh afterwards?']
  }],
  ['globe-showing-europe-africa','A place I want to visit',{
-  A1:['I want to go to …',['the zoo','London','the mountains'],'I want to go to the seaside.'],
-  A2:['I’d like to visit …',['a castle','a science museum','Japan'],'I’d like to visit a water park.'],
-  B1:['If I could go anywhere, I’d go to …',['a tropical island','the Alps','a big city'],'If I could go anywhere, I’d go to Iceland to see the northern lights.']
+  A1:['Next year I want to go to …','What do you want to see?','Who can come with you?'],
+  A2:['I’d like to visit …','Which place looks amazing in photos?','What would you do there first?'],
+  B1:['I’d visit … if I could.','If you could travel for free, where would you go?','What would you do as soon as you arrived?']
  }],
  ['rocket','Something new I want to try',{
-  A1:['I want to try …',['skiing','dancing','painting'],'I want to try skating.'],
-  A2:['Next year I’d like to learn to …',['play the guitar','skate','make pancakes'],'Next year I’d like to learn to ride a horse.'],
-  B1:['Next year I’d love to try …',['rock climbing','making a podcast','volunteering'],'Next year I’d love to try acting in an English play.']
+  A1:['Next year I want to try …','What new hobby looks fun?','Who can show you how?'],
+  A2:['I’d like to learn to …','What can a friend do that you can’t do yet?','How could you practise?'],
+  B1:['I’ve always wanted to …','What have you never had the chance to do?','How could you get started next year?']
  }]
 ];
 function topics(level=defaultLevel){
  return topicBank.map(([icon,title,options],id)=>{
-  const [hint,words,example]=options[level];
-  return {id,icon,title,hint,words:[...words],example};
+  const [hint,...questions]=options[level];
+  return {id,icon,title,hint,questions};
  });
 }
 function mix(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -2992,7 +3015,7 @@ const ordinary=/^[a-zA-Z0-9 .,!?':;’‘"“”()\-…&]+$/;
 const allowedName=/^[a-zA-Z][a-zA-Z '\-’]*$/;
 function problem(s,kind='note'){
  if(typeof s!=='string')return 'Please enter text.';
- const max={note:72,name:18,title:34,hint:54}[kind];
+ const max={note:72,name:18,title:34,hint:54,question:64}[kind];
  if(!s.trim() || !/[a-z]/i.test(s))return 'Please use English words.';
  if(s.length>max)return 'Please use up to '+max+' characters.';
  if(!(kind==='name'?allowedName:ordinary).test(s))return kind==='name'?'Use English letters for your name.':'Use English letters and the stickers below.';
@@ -3008,8 +3031,8 @@ function validPlan(p){
  const legacy=p.level===undefined;
  if(!legacy&&!levels.includes(p.level))return false;
  return p.cards.every(c=>c&&!problem(c.title,'title')&&(!c.hint||!problem(c.hint,'hint'))&&
-  typeof c.icon==='string'&&/^[a-z-]+$/.test(c.icon)&&(!c.example||!problem(c.example))&&
-  (c.words===undefined||(Array.isArray(c.words)&&c.words.length<=6&&c.words.every(s=>!problem(s))))&&
+  typeof c.icon==='string'&&/^[a-z-]+$/.test(c.icon)&&
+  (c.questions===undefined||(Array.isArray(c.questions)&&c.questions.length<=2&&c.questions.every(q=>!problem(q,'question'))))&&
   (c.id===-1||isChoice(c.id,legacy?12:topicBank.length)));
 }
 function validNote(n){
@@ -3343,11 +3366,12 @@ function toast(t,ms=2800){
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),ms)
 }
 function warn(t,g=false){
- const el=$('#popup .suberror'); if(!el)return;
+ const el=$('#note-page .suberror')||$('#popup .suberror'); if(!el)return;
  el.textContent=t;el.classList.toggle('good',g);
 }
 function closePop(){
  if(joining){joining.close(false);joining=null}
+ if(phoneMode&&$('#note-page'))phoneCloseEditor();
  clearTimeout(postTimer);activeNote=null;
  modalKey='';pop.close();pop.innerHTML='';
 }
@@ -3414,21 +3438,26 @@ function editTopic(i){
  <div class="row spread" style="align-items:center;margin-bottom:8px"><strong>Customise this topic</strong><button class="linklike" id="write-own">Write my own</button></div>
  <div class="row"><label class="field">Topic<input id="newTitle" value="${esc(chosen.title)}" maxlength="34" placeholder="My new topic" autocomplete="off"></label>
  <label class="field">Sentence starter (optional)<input id="newHint" value="${esc(chosen.hint)}" maxlength="54" placeholder="I remember …" autocomplete="off"></label></div>
- <div id="prompt-preview" aria-live="polite"></div>
+ <div class="question-fields">
+ ${[0,1].map(k=>`<input aria-label="Question ${k+1} (optional)" placeholder="Question ${k+1} (optional)" maxlength="64" autocomplete="off">`).join('')}</div>
  <div class="nt-action"><div class="suberror" role="alert"></div>${btn('save-edit','Apply','check','primary')}</div></div>`,true);
  const title=$('#newTitle'),hint=$('#newHint');let draft=chosen;
+ const questionFields=$$('.question-fields input');
  function preview(){
-  const same=all.find(c=>c.title===clean(title.value)&&c.hint===clean(hint.value));
-  $('#prompt-preview').innerHTML=same?promptIdeas(same):'<span class="muted">Your own starter will stay the same at every level.</span>';
+  questionFields.forEach((box,i)=>{box.value=draft.questions?.[i]||''});
  }
- title.oninput=hint.oninput=preview;
+ title.oninput=()=>{
+  if(draft.id>=0&&!byValue(title.value,draft.title)){
+   questionFields.forEach((box,k)=>{if(box.value===draft.questions?.[k])box.value=''});
+  }
+ };
  preview();
  $$('.menu-item').forEach((el,k)=>el.onclick=()=>{
   draft=all[k];title.value=draft.title;hint.value=draft.hint;preview();warn('');
   $$('.menu-item').forEach((b,j)=>{b.classList.toggle('active',j===k);b.querySelector('svg')?.remove();if(j===k)b.insertAdjacentHTML('beforeend',ic('check'))});
  });
  $('#write-own').onclick=()=>{
-  draft={id:-1,icon:'pencil',title:'',hint:''};title.value='';hint.value='';preview();warn('');
+  draft={id:-1,icon:'pencil',title:'',hint:'',questions:[]};title.value='';hint.value='';preview();warn('');
   $$('.menu-item').forEach(b=>{b.classList.remove('active');b.querySelector('svg')?.remove()});title.focus();
  };
  $('#save-edit').onclick=()=>{
@@ -3436,8 +3465,10 @@ function editTopic(i){
   const err=problem(t,'title')||(h&&problem(h,'hint'));
   if(err)return warn('Use a classroom-friendly title and starter in English.');
   if(plan.cards.some((c,j)=>i!==j&&byValue(c.title,t)))return warn('This topic is already on your board.');
-  const known=all.find(c=>c.title===t&&c.hint===h);
-  plan.cards[i]=known||{id:-1,icon:t===draft.title?draft.icon:'pencil',title:t,hint:h,example:'',words:[]};
+  const questions=questionFields.map(el=>clean(el.value)).filter(Boolean);
+  if(questions.some(q=>problem(q,'question')))return warn('Use classroom-friendly questions in English.');
+  const known=all.find(c=>c.title===t&&c.hint===h&&JSON.stringify(c.questions)===JSON.stringify(questions));
+  plan.cards[i]=known||{id:-1,icon:t===draft.title?draft.icon:'pencil',title:t,hint:h,questions};
   renderChoices();closePop()
  };
 }
@@ -3445,9 +3476,9 @@ const classReminder='До урока проверьте подключение �
 function guide(){
  modal('guide','Как провести занятие',`<div class="help-steps" lang="ru">
  <div class="row reminder">${ic('info')}<p>${classReminder}</p></div>
- <div class="row">${ic('settings-2')}<p><b>Подготовьте доску.</b> Выберите <b>A1, A2 или B1</b>, фон и шесть тем из девяти. Уровень меняет начало фразы, слова и пример. Нажмите на тему, чтобы посмотреть подсказки, заменить тему или вписать свою. <b>Random 6</b> выбирает шесть тем без повторов.</p></div>
+ <div class="row">${ic('settings-2')}<p><b>Подготовьте доску.</b> Выберите <b>A1, A2 или B1</b>, фон и шесть тем из девяти. Для каждого уровня есть своё начало фразы и два вопроса для размышления. Нажмите на тему, чтобы заменить её или вписать свою. К своей теме можно добавить до двух вопросов. <b>Random 6</b> выбирает шесть тем без повторов.</p></div>
  <div class="row">${ic('qr-code')}<p><b>Пригласите класс.</b> Нажмите <b>Create room</b>, затем <b>Room</b> вверху слева. Покажите QR-код или поделитесь ссылкой на комнату. На телефоне сразу откроются шесть тем. Для входа с главной страницы используйте четыре цифры рядом с <b>Room</b> и кнопку <b>Join room</b>. Имя указывать необязательно.</p></div>
- <div class="row">${ic('sticky-note')}<p><b>Добавьте стикер.</b> На телефоне выберите тему, на компьютере нажмите <b>Add a note</b>. Напишите ответ или нажмите <b>Use starter</b> и замените многоточие. Нажмите <b>Pin note</b>. Переключатель <b>Sentence starters</b> показывает и скрывает подсказки.</p></div>
+ <div class="row">${ic('sticky-note')}<p><b>Добавьте стикер.</b> На телефоне выберите тему, на компьютере нажмите <b>Add a note</b>. Напишите ответ или нажмите <b>Use starter</b> и замените многоточие. Нажмите <b>Pin note</b>. Вопросы помогают придумать ответ. Переключатель <b>Sentence starters</b> показывает и скрывает опору вместе с вопросами.</p></div>
  <div class="row">${ic('expand')}<p><b>Обсудите ответы.</b> Нажмите на заголовок, чтобы развернуть тему, или на отдельный стикер, чтобы его прочитать. Учитель может открыть стикер, нажать <b>Edit note</b>, исправить ответ и нажать <b>Save changes</b>. Кнопка с замком приостанавливает приём новых ответов.</p></div>
  <div class="row">${ic('download')}<p><b>Сохраните работу.</b> Нажмите <b>Save</b> и выберите PNG, PDF или печать. Не закрывайте и не обновляйте вкладку до сохранения. Кнопка <b>End room</b> закрывает комнату и удаляет ответы. Если связь с учителем пропадёт на три минуты, вход закроется.</p></div>
  </div>`,true);
@@ -3951,38 +3982,47 @@ function readNote(n){
   room.owner.remove(n.id);closePop();updateBoard();room.sync()
  }
 }
-function promptIdeas(c){
- const ideas=c.words?.length?`<span class="word-ideas">${c.words.map(esc).join(' · ')}</span>`:'';
- return ideas+(c.example?`<span class="muted sample-answer">${esc(c.example)}</span>`:'')
+function questionList(c){
+ if(!c.questions?.length)return '';
+ return `<ul class="thinking">${c.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`
 }
 function guidanceMarkup(c){
- return `<div class="guidance" ${c.hint?'':'hidden'} id="guidance"><b>${esc(c.hint)}</b>${promptIdeas(c)}</div>`;
+ if(!c.hint&&!c.questions?.length)return '';
+ return `<div class="guidance" id="guidance">${c.hint?`<b>${esc(c.hint)}</b>`:''}${questionList(c)}</div>`
 }
 function compose(i,original=null){
  if(original&&(!teacher||original.i!==i))return;
  if(ended||(!teacher&&board.locked)){toast(ended?'This session has ended.':'The teacher paused new notes.');return}
  const c=board.plan.cards[i];
  const author=original?original.name:alias;
- const heading=original?'Edit note':esc(c.title);
- const save=original?btn('cancel-note','Cancel')+btn('pin','Save changes','check','primary'):btn('pin','Pin note','plus','primary full');
- modal(original?'revise':'new',em(c.icon)+heading,`<div class="compose-fields">${original?'<div class="editing-topic">'+esc(c.title)+'</div>':''}
- ${guidanceMarkup(c)}
- <div class="writing"><label for="write">Your note</label>${c.hint?'<button id="use-start" class="linklike">Use starter</button>':''}</div>
- <textarea id="write" maxlength="72" rows="3" spellcheck="false" placeholder="Write in English…" autocomplete="off"></textarea>
- <div class="row spread"><span class="muted" style="font-size:.84rem">English letters only</span><span id="remaining" class="muted remaining">0 / 72</span></div>
- <div class="picker-line"><strong>Colour</strong>${colours.map((v,k)=>`<button class="swatch" aria-label="${colourNames[k]}" title="${colourNames[k]}" style="--paper:${v}"></button>`).join('')}</div>
- <div class="picker-line"><strong>Sticker</strong>${decorations.map(v=>`<button class="decor" aria-label="${v||'No sticker'}">${v?em(v):ic('x')}</button>`).join('')}</div>
- <div class="row spread" style="margin-top:12px"><input aria-label="Sign your note" maxlength="18" id="signature" placeholder="First name" autocomplete="off" value="${esc(author)}"><label class="checkline"><input type="checkbox" id="unsigned" ${author?'':'checked'}> Anonymous</label></div>
- </div><div class="compose-foot"><div class="suberror" role="status"></div><div class="nt-action">${save}</div></div>`);
- pop.classList.add('compose-dialog');
- if(original)$('#cancel-note').onclick=()=>readNote(original);
+ const controls={
+  colourAndSticker:`<div class="picker-line"><strong>Colour</strong>${colours.map((v,k)=>`<button class="swatch" aria-label="${colourNames[k]}" title="${colourNames[k]}" style="--paper:${v}"></button>`).join('')}</div>
+ <div class="picker-line"><strong>Sticker</strong>${decorations.map(v=>`<button class="decor" aria-label="${v||'No sticker'}">${v?em(v):ic('x')}</button>`).join('')}</div>`,
+  signature:`<div class="row spread sign-row"><input aria-label="Sign your note" maxlength="18" id="signature" placeholder="First name" autocomplete="off" value="${esc(author)}"><label class="checkline"><input type="checkbox" id="unsigned" ${author?'':'checked'}> Anonymous</label></div>`,
+  writing:`<textarea aria-label="Your note" id="write" maxlength="72" rows="3" spellcheck="false" placeholder="Write in English…" autocomplete="off"></textarea>`,
+  remaining:'<span id="remaining" class="muted remaining">0 / 72</span>',
+  insert:c.hint?'<button type="button" id="use-start" class="linklike">Use starter</button>':'',
+  submit:original?btn('cancel-note','Cancel')+btn('pin','Save changes','check','primary'):btn('pin','Pin note','plus','primary full')
+ };
+ if(phoneMode)phoneEditor(c,controls);
+ else{
+  const heading=original?'Edit note':esc(c.title);
+  modal(original?'revise':'new',em(c.icon)+heading,`<div class="compose-fields">${original?'<div class="editing-topic">'+esc(c.title)+'</div>':''}
+  ${guidanceMarkup(c)}
+  <div class="writing"><label for="write">Your note</label>${controls.insert}</div>
+  ${controls.writing}
+  <div class="row spread"><span class="muted" style="font-size:.84rem">English letters only</span>${controls.remaining}</div>
+  ${controls.colourAndSticker}${controls.signature}
+  </div><div class="compose-foot"><div class="suberror" role="status"></div><div class="nt-action">${controls.submit}</div></div>`);
+  pop.classList.add('compose-dialog');
+  if(original)$('#cancel-note').onclick=()=>readNote(original);
+ }
  const count=phoneMode?phoneTotals[i]:board.notes.filter(n=>n.i===i).length;
  activeNote={i,color:original?.color??(count+i)%6,deco:original?.deco??0,editId:original?.id,sending:false};
- if(phoneMode)phoneEditor();
  const field=$('#write'),sign=$('#signature'),anon=$('#unsigned');
  if(original){field.value=original.text;updateSize()}
  function select(){
-  field.style.setProperty('--paper',colours[activeNote.color]);
+  (phoneMode?$('#note-paper'):field).style.setProperty('--paper',colours[activeNote.color]);
   $$('.swatch').forEach((b,k)=>b.setAttribute('aria-pressed',String(activeNote.color===k)));
   $$('.decor').forEach((b,k)=>b.setAttribute('aria-pressed',String(activeNote.deco===k)));
  }
@@ -4011,13 +4051,13 @@ function compose(i,original=null){
   let before=el.value;
   el.addEventListener('input',()=>{
    if(el.value&&!rx.test(el.value)){
-    el.value=before;warn('Use English letters. Pick an emoji from the row below.');
+    el.value=before;warn('Use English letters only.');
    }else{
     before=el.value;warn('');if(el===sign)anon.checked=!sign.value.trim();
    }
    updateSize();
   });
-  el.addEventListener('beforeinput',e=>{if(e.data&&!rx.test(e.data)){e.preventDefault();warn('Use English letters. Please choose a sticker below.')}});
+  el.addEventListener('beforeinput',e=>{if(e.data&&!rx.test(e.data)){e.preventDefault();warn('Use English letters only.')}});
   el.addEventListener('paste',e=>{const s=e.clipboardData?.getData('text')||'';if(!rx.test(s)){e.preventDefault();warn('Paste English text without links or emoji.')}})
  }
  guard(field,ordinary);guard(sign,/^[a-zA-Z '\-’]+$/);
@@ -4321,7 +4361,7 @@ function phoneUpdate(){
   el.disabled=locked
  });
  if(activeNote&&$('#pin')){
-  const warning=$('#popup .suberror');
+  const warning=$('#note-page .suberror');
   if(locked)warn('Your teacher has paused new notes.');
   else if(warning?.textContent==='Your teacher has paused new notes.')warn('');
   const pin=$('#pin');
@@ -4329,63 +4369,74 @@ function phoneUpdate(){
   pin.disabled=locked||!!activeNote.sending;
  }
 }
-// Keep the top edge fixed. The inner form, not the page or the dialog, can scroll.
-// A single visibility check runs once the keyboard has settled, never on keystrokes.
-let phoneFrame=0,revealTimer=0,lastHeight=0,lastOffset=-1,lastWidth=0;
-function phoneReveal(){
- clearTimeout(revealTimer);
- const focused=document.activeElement,scroller=pop.querySelector('.compose-fields');
- if(!scroller||!scroller.contains(focused)||!focused.matches('#write,#signature'))return;
- revealTimer=setTimeout(()=>{
-  if(!pop.open||!focused.isConnected||document.activeElement!==focused)return;
-  const view=scroller.getBoundingClientRect(),field=focused.getBoundingClientRect();
-  if(field.bottom>view.bottom-4)scroller.scrollTop+=Math.ceil(field.bottom-view.bottom+4);
-  else if(field.top<view.top+4)scroller.scrollTop-=Math.ceil(view.top+4-field.top);
- },160)
+// A note is a normal page, not a resizable overlay. The opening height is a
+// layout reference for spacing. Soft keyboard, URL bar and caret changes must
+// never relayout the form. The document remains natively scrollable.
+let noteWidth=0;
+function notePageSize(){
+ const page=$('#note-page');
+ if(!page||Math.abs(innerWidth-noteWidth)<60)return;
+ noteWidth=innerWidth;
+ const height=Math.round(Math.min(window.visualViewport?.height||innerHeight,innerHeight));
+ page.style.setProperty('--page-height',height+'px');
+ page.classList.toggle('compact-note',height<680);
+ page.classList.toggle('short-note',height<612);
 }
-function phoneFit(){
- if(phoneFrame)return;
- phoneFrame=requestAnimationFrame(()=>{
-  phoneFrame=0;
-  const vv=window.visualViewport;
-  const h=Math.round(Math.min(innerHeight,vv?.height||innerHeight));
-  const y=Math.max(0,Math.round(vv?.offsetTop||0));
-  const root=document.documentElement.style;
-  if(y!==lastOffset){lastOffset=y;root.setProperty('--phone-y',y+'px')}
-  if(Math.abs(lastHeight-h)<=2&&innerWidth===lastWidth)return;
-  lastHeight=h;lastWidth=innerWidth;
-  root.setProperty('--phone-h',h+'px');
-  document.body.classList.toggle('short-keyboard',h<490);
-  phoneReveal()
- })
+function phoneCloseEditor(){
+ const page=$('#note-page');
+ if(!page)return;
+ const previous=$$('.pupil-topic')[activeNote?.i];
+ window.removeEventListener('resize',notePageSize);
+ document.documentElement.classList.remove('writing-note');
+ page.remove();noteWidth=0;
+ $('.pupil-pick').hidden=false;
+ previous?.focus({preventScroll:true});
 }
-function phoneEditor(){
- pop.classList.add('pupil-compose');
- const fields=pop.querySelector('.compose-fields');
- fields.prepend(pop.querySelector('.modal-head'));
- fields.addEventListener('focusin',phoneReveal);
- // A control tap should not first dismiss the keyboard and move its target.
- pop.querySelector('.modal-content').addEventListener('mousedown',e=>{
+function phoneEditor(c,controls){
+ const page=document.createElement('section');
+ page.id='note-page';
+ page.setAttribute('aria-labelledby','note-title');
+ page.innerHTML=`${phoneBrand()}
+ <section class="pupil-sheet note-sheet">
+  <div class="note-main">
+   <header class="note-heading">${smallIcon('back-topics','arrow-left','Back to topics')}
+    <h1 id="note-title">${em(c.icon)}<span>${esc(c.title)}</span></h1>
+   </header>
+   ${c.hint?`<div class="note-starter"><strong>${esc(c.hint)}</strong>${controls.insert}</div>`:''}
+   <div id="note-paper">
+    ${controls.writing}
+    <div class="note-meta"><span class="suberror" role="status"></span>${controls.remaining}</div>
+    ${controls.signature}
+   </div>
+  </div>
+  <div class="note-extra">
+   ${questionList(c)}
+   <div class="note-style">${controls.colourAndSticker}</div>
+   ${controls.submit}
+  </div>
+ </section>`;
+ $('.pupil-pick').hidden=true;
+ document.documentElement.classList.add('writing-note');
+ stage.append(page);
+ notePageSize();
+ window.addEventListener('resize',notePageSize);
+ const back=$('#back-topics');
+ back.onclick=closePop;
+ back.focus({preventScroll:true});
+ $('#write').setAttribute('enterkeyhint','done');
+ $('#signature').setAttribute('enterkeyhint','done');
+ page.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+ page.addEventListener('mousedown',e=>{
   if(e.target.closest('button')&&document.activeElement?.matches('#write,#signature'))e.preventDefault()
  });
- const back=$('#dismiss');
- back.title='Back to topics';back.setAttribute('aria-label',back.title);back.innerHTML=ic('arrow-left');
- $('#write').setAttribute('enterkeyhint','done');$('#signature').setAttribute('enterkeyhint','done');
- fields.scrollTop=0;
- phoneFit()
 }
 function startPupil(){
  document.body.classList.add('phone');
- phoneFit();
- window.visualViewport?.addEventListener('resize',phoneFit);
- window.visualViewport?.addEventListener('scroll',phoneFit);
- window.addEventListener('resize',phoneFit);
  window.addEventListener('hashchange',phoneInvite);
  window.addEventListener('pageshow',e=>{if(e.persisted&&room)room.ping?.()});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')room?.ping?.()});
  phoneInvite()
 }
-
 
 ;
 
