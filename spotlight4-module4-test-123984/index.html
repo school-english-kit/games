@@ -950,7 +950,7 @@ dialog::backdrop{background:rgba(26,56,32,.44);backdrop-filter:blur(3px)}
  .resultScore .summary small{font-size:clamp(12px,1.03vw,17px)}
  .resultScore .summary strong{font-size:clamp(22px,1.88vw,34px)}
  .resultScore .gradeBands{font-size:clamp(13px,1.17vw,19px);margin-bottom:0;gap:6px}
- .resultActions:has(#resultOptions[open]){align-self:start}
+
 }
 @media screen and (min-width:900px) and (max-width:1210px){
  .saveResults .secondary{font-size:14px;gap:5px}
@@ -1363,11 +1363,17 @@ dialog::backdrop{background:rgba(26,56,32,.44);backdrop-filter:blur(3px)}
 @media screen and (min-width:900px){
  .work:not(.report)>.foot>button:is(:hover,:active,:focus-visible){transform:none}
 }
-#filePanel{display:grid;gap:12px;background:#f4faee;border:1.5px solid #d5eabd;border-radius:20px;padding:clamp(15px,1.65vw,28px);min-width:0}
+.resultActions{--report-inset:clamp(15px,1.65vw,28px)}
+#filePanel{display:grid;gap:12px;background:#f4faee;border:1.5px solid #d5eabd;border-radius:20px;padding:var(--report-inset);min-width:0}
+.reportTools{padding-inline:var(--report-inset);border-inline:1.5px solid transparent;padding-bottom:5px}
+.reportTools #downloadStatus:not(:empty){padding:14px 0 0}
+.reportTools .restartWork{background:#cb3d3c;color:#fff;border-color:#b53231;box-shadow:0 4px 0 #9c2926}
+.reportTools .restartWork:hover:not(:disabled){background:#b43432}
+.reportTools .restartWork:active:not(:disabled){box-shadow:0 2px 0 #9c2926}
 #filePanel h2{color:var(--forest);font-size:clamp(20px,1.55vw,26px);text-align:left;margin:0}
 #filePanel p{margin:0;color:#455e4b;text-align:left;font-size:clamp(14px,1.02vw,17px);line-height:1.46}
-#filePanel .fileBtns{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr))}
-#filePanel :is(.pdfLink,button){min-width:0;width:100%;padding:11px 6px;font-size:clamp(15px,1.14vw,19px);min-height:48px;line-height:1.35;gap:7px;white-space:normal}
+#filePanel .fileBtns{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#filePanel :is(.pdfLink,button),.reportTools .restartWork{min-width:0;width:100%;padding:11px 6px;font-size:clamp(15px,1.14vw,19px);min-height:48px;line-height:1.35;gap:7px;white-space:normal}
 #filePanel .main{background:#268734;color:#fff}
 #filePanel .main:hover{background:#1d792d}
 #filePanel .ic{flex:none}
@@ -8315,7 +8321,7 @@ function help(){
  ${c.speaking?'<li>В Speaking нажми «Listen to the question», чтобы услышать вопрос. Нажми «Record your answer», разреши доступ к микрофону и запиши ответ. Нажми «Stop», когда закончишь. Кнопка «Record again» позволяет записать ответ ещё раз. Тест распознает речь на твоём устройстве. В вопросе 4 проверка может занять больше времени. Если слова не удастся разобрать, учитель проверит запись. Если микрофон не работает, открой «Дополнительно» и выбери «Отвечу учителю лично».</li>':''}
  <li>Нажми «Finish» и проверь пропуски. После нажатия «Show results» ответы изменить нельзя.</li>
  <li>Нажми «Скачать PDF», чтобы сохранить ответы и баллы.${c.speaking?' Если ты записал устные ответы, они будут внутри PDF. Кнопка «Скачать аудио» сохранит их одним файлом.':''}</li>
- <li>Передай PDF учителю удобным способом. «Открыть почту» открывает сайт Mail.ru. Если пишешь письмо, прикрепи файл самостоятельно.</li>
+ <li>Отправь учителю на проверку PDF${c.speaking?' и аудиозапись (если она есть)':''} через Mail.ru или другим удобным способом.</li>
  </ol><div class="note">До конца теста держи эту вкладку открытой. На общем устройстве после сохранения работы выбери «Начать новую работу».</div>${btn('close','OK '+I('tick'),'main wide')}`,'help')
 }
 function changeMe(){
@@ -8932,34 +8938,13 @@ function report(){
  </div>
  <p>В PDF — ответы и баллы.${n?' Записи уже внутри. Их можно скачать и одним аудиофайлом.':''}</p>
  <a class="pdfLink secondary" href="https://e.mail.ru/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${I('mail',20)}Открыть почту</a>
- <p>Откроется Mail.ru. Прикрепи файл к письму самостоятельно.</p>
+ <p>Отправь учителю на проверку PDF${n?' и аудиозапись':''} через Mail.ru или другим удобным способом.</p>
  </section>
- <div class="saveResults">${btn('review',I('list',19)+'My answers','secondary')}${btn('print',I('print',19)+'Print','secondary')}</div>
-
-
-
-
+ <div class="reportTools"><div class="saveResults">${btn('review',I('list',19)+'My answers','secondary')}${btn('print',I('print',19)+'Print','secondary')}</div>
+ ${btn('reset',I('again',19)+'Начать новую работу','main restartWork')}
  <div class="saveNotice small" id="downloadStatus" role="status"></div>
- ${moreActions(n)}
+ </div>
  </div></section>`
-}
-function moreActions(n){
- return `<details class="moreResults" id="resultOptions"><summary>Дополнительно</summary>
-
-
-
-
-
-
-
-
-
-
-
-
-
- ${btn('reset',I('again',17)+'Начать новую работу','link danger wide')}
- </details>`
 }
 function ver(v){return v===null?'На проверке':v?'Верно':'0 баллов'}
 function breakdown(){
